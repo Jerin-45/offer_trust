@@ -1,5 +1,5 @@
 /**
- * OfferTrust Platform Demo - Narration Script & Step Configuration
+ * VerifyHire Platform Demo - Narration Script & Step Configuration
  * 
  * Edit the narration text, step titles, or optional audio file paths below.
  * When MP3 files exist in /public/audio/ (step-1.mp3 to step-6.mp3),
@@ -13,7 +13,7 @@ export const DEMO_STEPS = [
     title: 'Offer Letter Upload & OCR Entity Parsing',
     shortTitle: 'Upload & OCR Parsing',
     narration:
-      'Welcome to OfferTrust. Start by uploading your offer letter. Our OCR engine reads the document and highlights the company name, designation and salary.',
+      'Welcome to VerifyHire. Start by uploading your offer letter. Our OCR engine reads the document and highlights the company name, designation and salary.',
     audioFile: '/audio/step-1.mp3',
     minDurationMs: 8000,
     forensicAction:
@@ -37,7 +37,7 @@ export const DEMO_STEPS = [
     title: 'MCA Corporate Registry & CIN Validation',
     shortTitle: 'MCA CIN Validation',
     narration:
-      'Now we verify the company. OfferTrust checks the Corporate Identity Number against the MCA registry to confirm the business is legally registered.',
+      'Now we verify the company. VerifyHire checks the Corporate Identity Number against the MCA registry to confirm the business is legally registered.',
     audioFile: '/audio/step-3.mp3',
     minDurationMs: 8500,
     forensicAction:

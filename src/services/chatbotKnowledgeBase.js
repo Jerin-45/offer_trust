@@ -1,5 +1,5 @@
 /**
- * OfferTrust AI Knowledge Base & Semantic Query Engine
+ * VerifyHire AI Knowledge Base & Semantic Query Engine
  * Provides intelligent, context-rich responses and direct navigation actions
  * for all website-related questions.
  */
@@ -7,7 +7,7 @@
 export const INITIAL_GREETING = {
   id: 'welcome',
   sender: 'ai',
-  text: `Hello! 👋 I'm **OfferTrust AI**, your intelligent recruitment security assistant.
+  text: `Hello! 👋 I'm **VerifyHire AI**, your intelligent recruitment security assistant.
 
 I can answer any question about our verification engine, spotting scam offers, uploading documents, or navigating this portal.
 
@@ -40,7 +40,7 @@ const KNOWLEDGE_TOPICS = [
       'how to verify', 'verification work', 'how does verification', 'process',
       'steps', 'algorithm', 'pipeline', 'checks', 'what is verified', 'confidence score'
     ],
-    answer: `OfferTrust utilizes a **5-stage forensic verification pipeline** to evaluate recruitment offers:
+    answer: `VerifyHire utilizes a **5-stage forensic verification pipeline** to evaluate recruitment offers:
 
 1. **Document Ingestion & Validation**: Verifies document format (PDF, JPG, PNG, TXT) and ensures size is under 10MB.
 2. **Cryptographic SHA-256 Hashing**: Generates an immutable, collision-resistant 256-bit hash. Any byte alteration completely changes this fingerprint.
@@ -88,7 +88,7 @@ const KNOWLEDGE_TOPICS = [
       'how to upload', 'upload offer', 'upload letter', 'file format', 'file size',
       'preset', 'test offer', 'sample offer', 'drag and drop', 'supported files'
     ],
-    answer: `Uploading an offer letter to OfferTrust is fast and secure:
+    answer: `Uploading an offer letter to VerifyHire is fast and secure:
 
 - **Supported Formats**: Official PDF documents, scans/images (\`.png\`, \`.jpg\`, \`.jpeg\`), or text files (\`.txt\`).
 - **File Limit**: Maximum 10 MB per file.
@@ -114,7 +114,7 @@ const KNOWLEDGE_TOPICS = [
       'salary', 'privacy', 'consent', 'ctc', 'mask', 'confidential',
       'compensation', 'hide salary', 'zero knowledge', 'permission'
     ],
-    answer: `OfferTrust follows a strict **Candidate-First Privacy Architecture**:
+    answer: `VerifyHire follows a strict **Candidate-First Privacy Architecture**:
 
 - **Zero-Knowledge CTC**: Your verified compensation is stored securely with candidate-level encryption switches.
 - **Masked by Default**: If an HR recruiter searches for your profile or background check, your salary is automatically masked (displayed as \`₹ ••,••,••• LPA\`).
@@ -160,7 +160,7 @@ const KNOWLEDGE_TOPICS = [
       'blacklist', 'blacklisted', 'scam consultancies', 'appeals',
       'banned companies', 'fake recruiters', 'fraud registry', 'directory'
     ],
-    answer: `The **Blacklist Directory** is OfferTrust's publicly accessible registry of verified fraudulent recruitment agencies, scam consultancies, and imposter domains:
+    answer: `The **Blacklist Directory** is VerifyHire's publicly accessible registry of verified fraudulent recruitment agencies, scam consultancies, and imposter domains:
 
 - **Strict Evidence Standard**: No entity is blacklisted based on unsubstantiated claims. Listings require corroborated evidence (banking mule logs, counterfeit documents, or police FIR records).
 - **Transparency**: Each blacklist record includes the entity name, registration status, scam category, date blacklisted, and forensic notes.
@@ -181,7 +181,7 @@ const KNOWLEDGE_TOPICS = [
       'roles', 'role', 'candidate vs hr', 'personas', 'admin vs hr',
       'who can use', 'account types', 'permissions', 'rbac'
     ],
-    answer: `OfferTrust provides dedicated portals tailored to three specific roles:
+    answer: `VerifyHire provides dedicated portals tailored to three specific roles:
 
 1. **Candidate**:
    - Upload & verify offer letters.
@@ -241,7 +241,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       'mca', 'cin', 'company verification', 'corporate registry',
       'ministry of corporate affairs', 'trust score', 'verified enterprise'
     ],
-    answer: `**MCA Corporate Verification** connects OfferTrust to corporate incorporation records:
+    answer: `**MCA Corporate Verification** connects VerifyHire to corporate incorporation records:
 
 - **CIN (Corporate Identity Number)**: A unique 21-digit alphanumeric identifier assigned by the Ministry of Corporate Affairs (e.g. \`L22210MH1995PLC084781\` for TCS).
 - **Verified Enterprise Badge**: Awarded to registered corporations after successful domain DNS validation and official signatory matching.
@@ -262,11 +262,11 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       'sha-256', 'hash', 'hashing', 'fingerprint', 'cryptographic',
       'duplicate check', 'immutable', 'tamper'
     ],
-    answer: `**SHA-256 (Secure Hash Algorithm 256-bit)** is the cryptographic foundation of OfferTrust:
+    answer: `**SHA-256 (Secure Hash Algorithm 256-bit)** is the cryptographic foundation of VerifyHire:
 
 - **One-Way Mathematical Hash**: Takes all bytes of an uploaded document and produces a unique 64-character hexadecimal fingerprint.
 - **Tamper Evident**: Even changing a single period, comma, or salary figure produces a completely different hash string.
-- **Collision Detection**: If the exact same document has been issued to multiple candidates or submitted under conflicting names, OfferTrust instantly flags a **Duplicate Collision**.
+- **Collision Detection**: If the exact same document has been issued to multiple candidates or submitted under conflicting names, VerifyHire instantly flags a **Duplicate Collision**.
 - **Zero Document Leakage**: Documents can be verified for authenticity without revealing sensitive underlying text.`,
     actions: [
       { label: '🔍 Test Duplicate Check Preset', path: '/upload-offer?preset=sample-duplicate-check' },
@@ -284,7 +284,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       'night mode', 'dark mode', 'theme', 'switch theme', 'light mode',
       'colors', 'dark theme', 'black mode'
     ],
-    answer: `OfferTrust includes a complete, high-contrast **Night Mode (Dark Mode)**:
+    answer: `VerifyHire includes a complete, high-contrast **Night Mode (Dark Mode)**:
 
 - **How to Toggle**: Click the **Sun ☀️ / Moon 🌙** button in the top navigation bar.
 - **Mobile Devices**: Open the mobile menu drawer to toggle the Night Mode switch.
@@ -295,7 +295,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       { label: '🎨 Explore Services Suite', path: '/services' }
     ],
     followUps: [
-      'What are the design colors of OfferTrust?',
+      'What are the design colors of VerifyHire?',
       'How does offer verification work?'
     ]
   },
@@ -305,7 +305,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       'system concepts', '20 concepts', 'architecture', 'telemetry',
       'rate limiter', 'circuit breaker', 'sanitizer', 'audit log', 'engineering'
     ],
-    answer: `OfferTrust is engineered according to **20 Enterprise System Design Concepts**:
+    answer: `VerifyHire is engineered according to **20 Enterprise System Design Concepts**:
 
 1. **API Gateway & RBAC**: Strict role enforcement for Candidate, HR, and Admin.
 2. **Rate Limiting**: Sliding-window algorithm preventing brute-force document uploads.
@@ -324,7 +324,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
     followUps: [
       'How does SHA-256 hashing work?',
       'How does rate limiting work?',
-      'What are the user roles on OfferTrust?'
+      'What are the user roles on VerifyHire?'
     ]
   },
   {
@@ -333,7 +333,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       'price', 'pricing', 'cost', 'plans', 'free', 'is it free',
       'subscription', 'pro', 'enterprise shield'
     ],
-    answer: `OfferTrust offers transparent, role-focused pricing tiers:
+    answer: `VerifyHire offers transparent, role-focused pricing tiers:
 
 - 🟢 **Candidate Basic (Forever Free - ₹ 0)**:
   - Instant SHA-256 offer letter hashing.
@@ -356,7 +356,7 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       { label: '🚀 Verify Free Offer Now', path: '/upload-offer' }
     ],
     followUps: [
-      'Is OfferTrust really free for job seekers?',
+      'Is VerifyHire really free for job seekers?',
       'How do companies get verified?',
       'How to verify an offer?'
     ]
@@ -367,14 +367,14 @@ You can click **⚡ Auto-Fill Specific Admin Credentials** on the Login Page to 
       'hello', 'hi', 'hey', 'who are you', 'what are you', 'help',
       'what can you do', 'good morning', 'good afternoon', 'good evening', 'about you'
     ],
-    answer: `Hello! 👋 I am **OfferTrust AI**, your dedicated recruitment security assistant.
+    answer: `Hello! 👋 I am **VerifyHire AI**, your dedicated recruitment security assistant.
 
 I can guide you through:
 - **Verifying Offer Letters**: Validating authenticity via SHA-256 hashing & OCR.
 - **Detecting Scams**: Spotting fake consultation letters and fee demands.
 - **Candidate Privacy**: Masking or sharing your CTC compensation securely.
 - **Incident Reporting**: Filing complaints with evidence and tracking resolution.
-- **Navigating OfferTrust**: Finding dashboards, tools, directories, and demo accounts.
+- **Navigating VerifyHire**: Finding dashboards, tools, directories, and demo accounts.
 
 How may I assist you today?`,
     actions: [
@@ -437,7 +437,7 @@ export function getAIResponse(userInput) {
 
   // Fallback response with helpful guide
   return {
-    text: `I'm happy to help with that! Here is what you can do on **OfferTrust**:
+    text: `I'm happy to help with that! Here is what you can do on **VerifyHire**:
 
 - **Verify an Offer**: Check if an offer letter is genuine using mathematical SHA-256 hashing and MCA registry checks.
 - **Detect Scams**: Review common red flags like laptop deposit demands or unauthorized recruiters.

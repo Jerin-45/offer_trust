@@ -9,7 +9,7 @@ export function TestimonialsSection() {
       role: 'Senior Cloud Engineer, Bengaluru',
       company: 'Placed at Verified IT Firm',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
-      quote: 'OfferTrust saved me from sending ₹25,000 as a refundable laptop deposit to a fake recruitment consultancy claiming to represent an enterprise tech giant. The instant SHA-256 and generic email domain warning prevented catastrophic financial theft.',
+      quote: 'VerifyHire saved me from sending ₹25,000 as a refundable laptop deposit to a fake recruitment consultancy claiming to represent an enterprise tech giant. The instant SHA-256 and generic email domain warning prevented catastrophic financial theft.',
       stars: 5,
       tag: 'Candidate Protection'
     },
@@ -18,7 +18,7 @@ export function TestimonialsSection() {
       role: 'VP Talent Acquisition',
       company: 'Tata Consultancy Services (Demo)',
       avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
-      quote: 'Before OfferTrust, our HR operations desk spent hours answering candidate inquiries about forged appointment letters issued by unauthorized external recruiters. With corporate registry validation and public rebuttal statements, our brand reputation remains unimpeachable.',
+      quote: 'Before VerifyHire, our HR operations desk spent hours answering candidate inquiries about forged appointment letters issued by unauthorized external recruiters. With corporate registry validation and public rebuttal statements, our brand reputation remains unimpeachable.',
       stars: 5,
       tag: 'Enterprise Brand Shield'
     },

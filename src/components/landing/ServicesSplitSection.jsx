@@ -50,7 +50,7 @@ export function ServicesSplitSection() {
             </h2>
 
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-              Recruitment scams cost candidates millions in deposits and damage employer reputations worldwide. OfferTrust combines cryptographic certainty with zero-knowledge salary confidentiality to bring security to modern recruitment.
+              Recruitment scams cost candidates millions in deposits and damage employer reputations worldwide. VerifyHire combines cryptographic certainty with zero-knowledge salary confidentiality to bring security to modern recruitment.
             </p>
 
             {/* Checklist Bullets with Green Tick Icons */}
@@ -107,7 +107,7 @@ export function ServicesSplitSection() {
               tabIndex={0}
               role="button"
               aria-haspopup="dialog"
-              aria-label="Open OfferTrust Platform Demo Walkthrough"
+              aria-label="Open VerifyHire Platform Demo Walkthrough"
               className="relative rounded-3xl p-3 bg-gradient-to-tr from-[#2B2BFF] via-[#39FF14]/40 to-[#2B2BFF] shadow-[0_20px_60px_rgba(43,43,255,0.25)] hover:shadow-[0_25px_70px_rgba(57,255,20,0.4)] transition-all duration-300 hover:scale-[1.015] active:scale-[0.99] cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#39FF14]"
             >
               {/* Inner Dashboard Preview Frame */}
@@ -118,7 +118,7 @@ export function ServicesSplitSection() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
                     <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
                     <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14] shadow-[0_0_6px_#39FF14]"></span>
-                    <span className="text-xs font-mono text-slate-400 font-bold ml-2">OFFERTRUST PLATFORM DEMO</span>
+                    <span className="text-xs font-mono text-slate-400 font-bold ml-2">VERIFYHIRE PLATFORM DEMO</span>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/40">
                     FORENSIC PIPELINE ACTIVE

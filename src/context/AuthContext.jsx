@@ -6,10 +6,11 @@ const AuthContext = createContext(null);
 const STORAGE_KEY = 'offertrust_auth_user';
 
 export const ADMIN_CREDENTIALS = {
-  userId: 'admin@offertrust.org',
+  userId: 'admin@verifyhire.org',
+  legacyUserId: 'admin@offertrust.org',
   username: 'admin',
-  password: 'Admin@OfferTrust2026!',
-  allowedPasswords: ['Admin@OfferTrust2026!', 'admin123', 'admin']
+  password: 'Admin@VerifyHire2026!',
+  allowedPasswords: ['Admin@VerifyHire2026!', 'Admin@OfferTrust2026!', 'admin123', 'admin']
 };
 
 export function AuthProvider({ children }) {
@@ -40,13 +41,13 @@ export function AuthProvider({ children }) {
     const cleanId = (identifier || '').trim().toLowerCase();
 
     // 1. Specific Admin Credentials Check
-    if (cleanId === 'admin@offertrust.org' || cleanId === 'admin' || requestedRole === 'admin') {
+    if (cleanId === 'admin@verifyhire.org' || cleanId === 'admin@offertrust.org' || cleanId === 'admin' || requestedRole === 'admin') {
       const isAuthorized = ADMIN_CREDENTIALS.allowedPasswords.includes(password);
       if (!isAuthorized) {
         setLoading(false);
         return {
           success: false,
-          error: 'Access Denied: Invalid Admin password. Authorized Admin Master Key required: Admin@OfferTrust2026!'
+          error: 'Access Denied: Invalid Admin password. Authorized Admin Master Key required: Admin@VerifyHire2026!'
         };
       }
       const adminUser = INITIAL_USERS.find(u => u.role === 'admin') || INITIAL_USERS[3];

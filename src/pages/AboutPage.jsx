@@ -35,7 +35,7 @@ export function AboutPage() {
               Restoring Integrity to the Modern Recruitment Ecosystem
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-              OfferTrust was created to solve a multi-billion dollar crisis: counterfeit recruitment letters, deceptive consultancy extortion, and duplicate hiring claims that undermine trust between job seekers and employers.
+              VerifyHire was created to solve a multi-billion dollar crisis: counterfeit recruitment letters, deceptive consultancy extortion, and duplicate hiring claims that undermine trust between job seekers and employers.
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export function AboutPage() {
                   Lack of Cryptographic Verification & Privacy
                 </h3>
                 <p>
-                  Until OfferTrust, employers had no standardized, privacy-preserving method to authenticate lateral candidates' claimed compensation or previous offers without leaking sensitive salary data to third-party background checkers.
+                  Until VerifyHire, employers had no standardized, privacy-preserving method to authenticate lateral candidates' claimed compensation or previous offers without leaking sensitive salary data to third-party background checkers.
                 </p>
               </div>
             </div>
@@ -68,7 +68,7 @@ export function AboutPage() {
           {/* 4 Pillars */}
           <div className="space-y-6">
             <h2 className="text-2xl font-heading font-black text-[#0A1128] dark:text-white text-center">
-              The Four Pillars of OfferTrust
+              The Four Pillars of VerifyHire
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

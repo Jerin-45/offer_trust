@@ -159,7 +159,7 @@ export function HeroSection() {
 
             {/* Short Subtext */}
             <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              OfferTrust empowers job seekers, HR talent leaders, and enterprises with instant SHA-256 fingerprint verification, optical OCR entity analysis, and live corporate domain cross-checks to eliminate forged offer letters and recruitment scams.
+              VerifyHire empowers job seekers, HR talent leaders, and enterprises with instant SHA-256 fingerprint verification, optical OCR entity analysis, and live corporate domain cross-checks to eliminate forged offer letters and recruitment scams.
             </p>
 
             {/* CTA Buttons: Neon Green with Underline Accent & Sliding Fill */}

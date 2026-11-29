@@ -1,10 +1,10 @@
-// OfferTrust Official Verification Certificate Generator
+// VerifyHire Official Verification Certificate Generator
 // Generates tamper-evident PDF verification certificates
 
 import { jsPDF } from 'jspdf';
 
 /**
- * Generates and triggers download of an official OfferTrust Verification Certificate
+ * Generates and triggers download of an official VerifyHire Verification Certificate
  * @param {object} offer - The verified offer object
  */
 export function generateVerificationCertificate(offer) {
@@ -31,7 +31,7 @@ export function generateVerificationCertificate(offer) {
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(22);
-  doc.text('OfferTrust', 20, 20);
+  doc.text('VerifyHire', 20, 20);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
@@ -42,7 +42,7 @@ export function generateVerificationCertificate(offer) {
   // Certificate ID & Date on Right
   doc.setFontSize(9);
   doc.setTextColor(255, 255, 255);
-  doc.text(`Certificate No: OT-${offer.id || '2024-X'}`, 140, 22);
+  doc.text(`Certificate No: VH-${offer.id || '2024-X'}`, 140, 22);
   doc.text(`Issued: ${new Date().toLocaleDateString()}`, 140, 28);
   doc.text(`Status: ${offer.status?.toUpperCase() || 'VERIFIED'}`, 140, 34);
 
@@ -60,7 +60,7 @@ export function generateVerificationCertificate(offer) {
     20, 66
   );
   doc.text(
-    'evaluated against official corporate registries, and analyzed for authenticity by OfferTrust AI.',
+    'evaluated against official corporate registries, and analyzed for authenticity by VerifyHire AI.',
     20, 72
   );
 
@@ -128,10 +128,10 @@ export function generateVerificationCertificate(offer) {
   doc.setFontSize(8);
   doc.setTextColor(...textMuted);
   const disclaimerText = [
-    'OfferTrust operates as a decentralized verification registry and AI-assisted fraud mitigation network.',
+    'VerifyHire operates as a decentralized verification registry and AI-assisted fraud mitigation network.',
     'This verification certificate confirms document authenticity based on corporate domain resolution, registered MCA/CIN',
     'records, and authorized HR signatory validation. Preliminary AI assessments do not independently constitute criminal findings.',
-    'For legal disputes or corporate subpoenas, contact compliance@offertrust.org with the certificate number.'
+    'For legal disputes or corporate subpoenas, contact compliance@verifyhire.org with the certificate number.'
   ];
   doc.text(disclaimerText, 20, 222);
 
@@ -142,20 +142,20 @@ export function generateVerificationCertificate(offer) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(...primaryBlue);
-  doc.text('OFFERTRUST VERIFIED SECURE SEAL', 20, 270);
+  doc.text('VERIFYHIRE VERIFIED SECURE SEAL', 20, 270);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(...textMuted);
-  doc.text(`Verify online at https://offertrust.org/verify/${offer.id}`, 20, 276);
+  doc.text(`Verify online at https://verifyhire.org/verify/${offer.id}`, 20, 276);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...darkNavy);
-  doc.text('OfferTrust Platform Security & Compliance Bureau', 125, 270);
+  doc.text('VerifyHire Platform Security & Compliance Bureau', 125, 270);
   doc.setFont('helvetica', 'normal');
   doc.text('Automated Cryptographic Attestation', 125, 276);
 
   // Download
-  doc.save(`OfferTrust_Certificate_${offer.candidateName.replace(/\s+/g, '_')}_${offer.offerId}.pdf`);
+  doc.save(`VerifyHire_Certificate_${offer.candidateName.replace(/\s+/g, '_')}_${offer.offerId}.pdf`);
 }

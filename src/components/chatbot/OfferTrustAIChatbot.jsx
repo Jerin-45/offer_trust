@@ -177,13 +177,13 @@ export function OfferTrustAIChatbot() {
           {/* Tooltip on hover */}
           <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-[#0A1128] text-white text-xs font-heading font-bold shadow-xl border border-white/10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none hidden sm:flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[#39FF14]" />
-            <span>Ask OfferTrust AI</span>
+            <span>Ask VerifyHire AI</span>
           </div>
 
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            aria-label="Open OfferTrust AI Chatbot Assistant"
+            aria-label="Open VerifyHire AI Chatbot Assistant"
             className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-[#2B2BFF] via-[#1A1AFF] to-[#39FF14] text-white p-0.5 shadow-[0_10px_25px_rgba(43,43,255,0.45)] hover:shadow-[0_15px_35px_rgba(57,255,20,0.5)] transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center"
           >
             {/* Inner Surface */}
@@ -232,7 +232,7 @@ export function OfferTrustAIChatbot() {
 
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-sm font-heading font-black tracking-tight text-white">OfferTrust AI</h3>
+                    <h3 className="text-sm font-heading font-black tracking-tight text-white">VerifyHire AI</h3>
                     <span className="text-[9px] font-mono font-bold bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40 px-1.5 py-0.2 rounded-full">
                       ACTIVE
                     </span>
@@ -362,7 +362,7 @@ export function OfferTrustAIChatbot() {
                     <Bot className="w-4 h-4 text-[#0A1128]" />
                   </div>
                   <div className="bg-slate-100 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 rounded-2xl rounded-tl-none p-3 shadow-xs flex items-center gap-1.5">
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-medium">OfferTrust AI is analyzing</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono font-medium">VerifyHire AI is analyzing</span>
                     <span className="flex items-center gap-1 pl-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#2B2BFF] dark:bg-[#39FF14] animate-bounce" style={{ animationDelay: '0ms' }} />
                       <span className="w-1.5 h-1.5 rounded-full bg-[#2B2BFF] dark:bg-[#39FF14] animate-bounce" style={{ animationDelay: '150ms' }} />

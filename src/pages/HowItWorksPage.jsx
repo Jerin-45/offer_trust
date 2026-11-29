@@ -34,7 +34,7 @@ export function HowItWorksPage() {
               Technical Verification Architecture
             </span>
             <h1 className="text-4xl sm:text-5xl font-heading font-black text-[#0A1128] dark:text-white tracking-tight">
-              How the OfferTrust Engine Works
+              How the VerifyHire Engine Works
             </h1>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
               A comprehensive technical overview of our multi-layered document verification, optical character extraction, and anti-fraud heuristics.
@@ -56,7 +56,7 @@ export function HowItWorksPage() {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Before analyzing document contents, OfferTrust calculates a 64-character hexadecimal SHA-256 hash using the Web Crypto API. This serves two vital purposes:
+                Before analyzing document contents, VerifyHire calculates a 64-character hexadecimal SHA-256 hash using the Web Crypto API. This serves two vital purposes:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
@@ -84,7 +84,7 @@ export function HowItWorksPage() {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Using OCR models, OfferTrust parses unstructured document scans into normalized recruitment entities:
+                Using OCR models, VerifyHire parses unstructured document scans into normalized recruitment entities:
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -142,9 +142,9 @@ export function HowItWorksPage() {
 
             <div className="divide-y divide-slate-100 dark:divide-white/10 text-xs sm:text-sm space-y-4">
               <div className="pt-4 first:pt-0 space-y-1.5">
-                <h4 className="font-heading font-bold text-[#0A1128] dark:text-white text-sm">Is my salary information made public on OfferTrust?</h4>
+                <h4 className="font-heading font-bold text-[#0A1128] dark:text-white text-sm">Is my salary information made public on VerifyHire?</h4>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Strictly no. OfferTrust is built on candidate-first privacy. Your verified CTC is visible only to you and authorized recruiters you have explicitly granted consent to. You can revoke permission at any moment.
+                  Strictly no. VerifyHire is built on candidate-first privacy. Your verified CTC is visible only to you and authorized recruiters you have explicitly granted consent to. You can revoke permission at any moment.
                 </p>
               </div>
 
@@ -158,7 +158,7 @@ export function HowItWorksPage() {
               <div className="pt-4 space-y-1.5">
                 <h4 className="font-heading font-bold text-[#0A1128] dark:text-white text-sm">Can an entity be blacklisted without proof?</h4>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Never. OfferTrust requires corroborated evidence (police FIR, banking mule logs, digital certificate forensics) before any entity can be added to the public blacklist. An appeal mechanism is also guaranteed.
+                  Never. VerifyHire requires corroborated evidence (police FIR, banking mule logs, digital certificate forensics) before any entity can be added to the public blacklist. An appeal mechanism is also guaranteed.
                 </p>
               </div>
             </div>

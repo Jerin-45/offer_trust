@@ -63,7 +63,7 @@ export function Footer() {
                 <ShieldCheck className="w-5 h-5 text-[#39FF14] stroke-[2.6]" />
               </div>
               <span className="text-xl font-heading font-black tracking-tight text-white">
-                Offer<span className="text-[#39FF14]">Trust</span>
+                Verify<span className="text-[#39FF14]">Hire</span>
               </span>
               <span className="text-[9px] font-mono font-bold bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40 px-2 py-0.5 rounded-full">
                 SaaS PORTAL
@@ -208,7 +208,7 @@ export function Footer() {
 
         {/* Bottom Copyright & Badges */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
-          <p>© {new Date().getFullYear()} OfferTrust Inc. All rights reserved. Designed for Modern Recruitment Integrity.</p>
+          <p>© {new Date().getFullYear()} VerifyHire Inc. All rights reserved. Designed for Modern Recruitment Integrity.</p>
           <div className="flex items-center gap-4">
             <Link to="/about" className="hover:text-white transition-colors">About Us</Link>
             <span>•</span>

@@ -1,5 +1,5 @@
 /**
- * OfferTrust Voice Narration Service
+ * VerifyHire Voice Narration Service
  * Manages Web Speech API (speechSynthesis) and optional MP3 voiceovers.
  */
 

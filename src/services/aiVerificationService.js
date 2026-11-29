@@ -1,4 +1,4 @@
-// AI Verification Service & Rule Engine for OfferTrust
+// AI Verification Service & Rule Engine for VerifyHire
 // Combines Document Fingerprinting, Corporate Registry Matching, Anomaly Detection & Risk Scoring
 
 import { calculateTextSimilarity } from './hashingService.js';
@@ -53,7 +53,7 @@ export function analyzeOfferLetter({
       title: 'Cryptographic Hash Collision (Duplicate Found)',
       detail: `SHA-256 fingerprint matches existing record "${exactMatch.documentName || exactMatch.offerId}" registered on ${new Date(exactMatch.uploadedAt).toLocaleDateString()}.`
     });
-    explanation = 'This document has already been submitted to the OfferTrust registry. Identical documents do not automatically imply fraud, but indicate repeated submissions.';
+    explanation = 'This document has already been submitted to the VerifyHire registry. Identical documents do not automatically imply fraud, but indicate repeated submissions.';
   } else {
     // Check for fuzzy similarity in candidate + company + offerId
     const potentialSimilar = existingOffers.find(o => 
@@ -72,7 +72,7 @@ export function analyzeOfferLetter({
       riskIndicators.push({
         type: 'PASS',
         title: 'Unique Document Fingerprint',
-        detail: 'SHA-256 cryptographic fingerprint is novel and unique in the OfferTrust registry.'
+        detail: 'SHA-256 cryptographic fingerprint is novel and unique in the VerifyHire registry.'
       });
     }
   }
@@ -176,7 +176,7 @@ export function analyzeOfferLetter({
     riskIndicators.push({
       type: 'WARNING',
       title: 'Company Not In Verified Registry',
-      detail: `"${companyName}" is not yet registered in OfferTrust. Verification relies on heuristics and manual HR confirmation.`
+      detail: `"${companyName}" is not yet registered in VerifyHire. Verification relies on heuristics and manual HR confirmation.`
     });
   }
 

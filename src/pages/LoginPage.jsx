@@ -34,9 +34,9 @@ export function LoginPage() {
   );
 
   const [identifier, setIdentifier] = useState(
-    initialRole === 'admin' ? 'admin@offertrust.org' : (initialRole === 'hr' ? 'hr@techcorp.com' : 'candidate@demo.com')
+    initialRole === 'admin' ? 'admin@verifyhire.org' : (initialRole === 'hr' ? 'hr@techcorp.com' : 'candidate@demo.com')
   );
-  const [password, setPassword] = useState(initialRole === 'admin' ? 'Admin@OfferTrust2026!' : 'password123');
+  const [password, setPassword] = useState(initialRole === 'admin' ? 'Admin@VerifyHire2026!' : 'password123');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -88,7 +88,7 @@ export function LoginPage() {
     setActiveTab('admin');
     setIdentifier(ADMIN_CREDENTIALS.userId);
     setPassword(ADMIN_CREDENTIALS.password);
-    addToast('Admin credentials loaded: admin@offertrust.org / Admin@OfferTrust2026!', 'info');
+    addToast('Admin credentials loaded: admin@verifyhire.org / Admin@VerifyHire2026!', 'info');
   };
 
   return (
@@ -178,11 +178,11 @@ export function LoginPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] font-mono bg-white dark:bg-white/[0.04] p-3 rounded-xl border border-slate-200 dark:border-white/10">
                   <div>
                     <span className="text-slate-400 block text-[10px] font-sans font-semibold">ADMIN USER ID:</span>
-                    <span className="text-[#2B2BFF] dark:text-[#39FF14] font-bold select-all">admin@offertrust.org</span>
+                    <span className="text-[#2B2BFF] dark:text-[#39FF14] font-bold select-all">admin@verifyhire.org</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px] font-sans font-semibold">MASTER PASSWORD:</span>
-                    <span className="text-[#0A1128] dark:text-white font-bold select-all">Admin@OfferTrust2026!</span>
+                    <span className="text-[#0A1128] dark:text-white font-bold select-all">Admin@VerifyHire2026!</span>
                   </div>
                 </div>
 
@@ -270,7 +270,7 @@ export function LoginPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder={activeTab === 'admin' ? 'Admin@OfferTrust2026!' : '••••••••'}
+                    placeholder={activeTab === 'admin' ? 'Admin@VerifyHire2026!' : '••••••••'}
                     className="w-full text-xs pl-10 pr-10 py-3 rounded-xl border border-slate-200 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-[#2B2BFF]/30 dark:focus:ring-[#39FF14]/30 focus:border-[#2B2BFF] dark:focus:border-[#39FF14] bg-slate-50 dark:bg-[#070B19] text-[#0A1128] dark:text-white placeholder-slate-400 transition-all font-mono"
                   />
                   <button

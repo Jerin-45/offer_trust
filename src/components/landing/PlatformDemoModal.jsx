@@ -361,7 +361,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                 id="platform-demo-title"
                 className="text-xs sm:text-sm font-mono font-bold text-[#39FF14] tracking-wider ml-2 flex items-center gap-2"
               >
-                <span>OFFERTRUST PLATFORM DEMO</span>
+                <span>VERIFYHIRE PLATFORM DEMO</span>
                 <span className="hidden sm:inline-block text-[10px] bg-[#39FF14]/15 border border-[#39FF14]/40 px-2 py-0.5 rounded-full text-[#39FF14]">
                   VOICE NARRATION ACTIVE
                 </span>

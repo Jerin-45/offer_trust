@@ -133,7 +133,7 @@ export function Navbar() {
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-xl font-heading font-black tracking-tight text-[#0A1128] dark:text-white">
-                Offer<span className="text-[#2B2BFF] dark:text-[#39FF14]">Trust</span>
+                Verify<span className="text-[#2B2BFF] dark:text-[#39FF14]">Hire</span>
               </span>
               <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-[#39FF14]/20 text-[#15803D] dark:text-[#39FF14] border border-[#39FF14]/50 px-2 py-0.2 rounded-full">
                 SaaS
