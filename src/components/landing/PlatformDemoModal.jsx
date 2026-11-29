@@ -25,13 +25,19 @@ import {
   ExternalLink,
   Sparkles,
   Zap,
-  Globe,
-  Film,
-  Sliders
+  Subtitles,
+  Sliders,
+  Volume1,
+  Mic,
+  MicOff,
+  Info,
+  QrCode,
+  Bell
 } from 'lucide-react';
+import { DEMO_STEPS, VOICE_CONFIG } from '../../data/platformDemoNarration';
+import { voiceService } from '../../services/voiceNarrationService';
 
-const TOTAL_STEPS = 6;
-const STEP_DURATION_MS = 7500; // 7.5 seconds per step = ~45 seconds total
+const TOTAL_STEPS = DEMO_STEPS.length;
 
 export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
   const modalRef = useRef(null);
@@ -56,6 +62,19 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
   const [stepProgress, setStepProgress] = useState(0);
   const [salaryRevealed, setSalaryRevealed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  // Voice Narration & Audio Controls
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [volume, setVolume] = useState(1.0);
+  const [showVolumeSlider, setShowVolumeSlider] = useState(false);
+  const [showCaptions, setShowCaptions] = useState(true);
+  const [speechBlocked, setSpeechBlocked] = useState(false);
+  const [activeVoiceLabel, setActiveVoiceLabel] = useState('en-IN Voice');
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  // Keep track of timeout for inter-step pauses
+  const interStepTimeoutRef = useRef(null);
+  const progressTimerRef = useRef(null);
 
   // Check prefers-reduced-motion
   useEffect(() => {
@@ -100,7 +119,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
     };
   }, [isOpen]);
 
-  // Lock body scroll and handle keyboard accessibility (Escape, Focus trap)
+  // Lock body scroll and trap keyboard focus inside modal
   useEffect(() => {
     if (!isOpen) return;
 
@@ -113,17 +132,16 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
       document.body.style.paddingRight = `${scrollbarWidth}px`;
     }
 
-    // Focus first interactive element inside modal
     const focusableSelector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
     const focusables = modalRef.current?.querySelectorAll(focusableSelector);
     if (focusables && focusables.length > 0) {
-      setTimeout(() => focusables[0].focus(), 100);
+      setTimeout(() => focusables[0].focus(), 120);
     }
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        handleModalClose();
         return;
       }
 
@@ -156,42 +174,137 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
       document.body.style.paddingRight = originalPaddingRight;
       window.removeEventListener('keydown', handleKeyDown);
 
-      // Return focus to trigger button
+      // Cancel speech when closed
+      voiceService.stop();
       if (triggerRef?.current) {
         triggerRef.current.focus();
       }
     };
-  }, [isOpen, onClose, triggerRef]);
+  }, [isOpen, triggerRef]);
 
-  // Walkthrough Progress Timer
-  useEffect(() => {
-    if (!isOpen || activeMode !== 'walkthrough' || !isWalkthroughPlaying || reducedMotion) {
+  // Handle modal close
+  const handleModalClose = () => {
+    voiceService.stop();
+    if (interStepTimeoutRef.current) clearTimeout(interStepTimeoutRef.current);
+    if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+    onClose();
+  };
+
+  // Synchronized Voice Narration & Step Advancement
+  const speakCurrentStep = () => {
+    if (!isOpen || activeMode !== 'walkthrough' || !isWalkthroughPlaying) {
       return;
     }
 
-    const intervalMs = 60;
-    const progressIncrement = (intervalMs / STEP_DURATION_MS) * 100;
+    const stepData = DEMO_STEPS[currentStep];
+    if (!stepData) return;
 
-    const timer = setInterval(() => {
-      setStepProgress((prev) => {
-        if (prev >= 100) {
-          setCurrentStep((step) => {
-            if (step >= TOTAL_STEPS - 1) {
-              setIsWalkthroughPlaying(false);
-              return step;
-            }
-            return step + 1;
-          });
-          return 0;
+    // Clear any pending inter-step timeout
+    if (interStepTimeoutRef.current) {
+      clearTimeout(interStepTimeoutRef.current);
+      interStepTimeoutRef.current = null;
+    }
+
+    setStepProgress(0);
+
+    if (voiceEnabled) {
+      setIsSpeaking(true);
+      setSpeechBlocked(false);
+
+      const estimatedDurationMs = stepData.minDurationMs || 8000;
+      const startTime = Date.now();
+
+      // Progress bar ticker while speech is active
+      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+      progressTimerRef.current = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const pct = Math.min(96, (elapsed / estimatedDurationMs) * 100);
+        setStepProgress(pct);
+      }, 80);
+
+      voiceService.speakStep({
+        text: stepData.narration,
+        audioFile: stepData.audioFile,
+        rate: VOICE_CONFIG.defaultRate,
+        onStart: (info) => {
+          setIsSpeaking(true);
+          setSpeechBlocked(false);
+          setActiveVoiceLabel(info.type === 'audio' ? 'Studio Audio' : voiceService.getVoiceName());
+        },
+        onEnd: () => {
+          setIsSpeaking(false);
+          setStepProgress(100);
+          if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+
+          // Short pause between steps before auto-advancing
+          interStepTimeoutRef.current = setTimeout(() => {
+            setCurrentStep((prev) => {
+              if (prev < TOTAL_STEPS - 1) {
+                return prev + 1;
+              } else {
+                setIsWalkthroughPlaying(false);
+                return prev;
+              }
+            });
+          }, VOICE_CONFIG.pauseBetweenStepsMs);
+        },
+        onError: (err) => {
+          setIsSpeaking(false);
+          if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+
+          // If blocked by browser user gesture policy
+          if (err && (err.name === 'NotAllowedError' || err.message?.includes('not allowed'))) {
+            setSpeechBlocked(true);
+          }
+
+          // Advance safely via fallback duration
+          interStepTimeoutRef.current = setTimeout(() => {
+            setCurrentStep((prev) => (prev < TOTAL_STEPS - 1 ? prev + 1 : prev));
+          }, estimatedDurationMs);
         }
-        return prev + progressIncrement;
       });
-    }, intervalMs);
+    } else {
+      // Voice is off: advance using step duration timer
+      const durationMs = stepData.minDurationMs || 8000;
+      const startTime = Date.now();
 
-    return () => clearInterval(timer);
-  }, [isOpen, activeMode, isWalkthroughPlaying, currentStep, reducedMotion]);
+      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+      progressTimerRef.current = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const pct = Math.min(100, (elapsed / durationMs) * 100);
+        setStepProgress(pct);
 
-  // Reset salary toggle state when step changes
+        if (pct >= 100) {
+          clearInterval(progressTimerRef.current);
+          interStepTimeoutRef.current = setTimeout(() => {
+            setCurrentStep((prev) => {
+              if (prev < TOTAL_STEPS - 1) return prev + 1;
+              setIsWalkthroughPlaying(false);
+              return prev;
+            });
+          }, VOICE_CONFIG.pauseBetweenStepsMs);
+        }
+      }, 70);
+    }
+  };
+
+  // Re-run speech whenever step changes or walkthrough plays
+  useEffect(() => {
+    if (!isOpen || activeMode !== 'walkthrough') return;
+
+    if (isWalkthroughPlaying) {
+      speakCurrentStep();
+    } else {
+      voiceService.pause();
+    }
+
+    return () => {
+      if (interStepTimeoutRef.current) clearTimeout(interStepTimeoutRef.current);
+      if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+    };
+  }, [isOpen, activeMode, currentStep, isWalkthroughPlaying, voiceEnabled]);
+
+  // Reset salary toggle state when on step 4 (Salary Confidentiality)
   useEffect(() => {
     if (currentStep === 4) {
       const timer = setTimeout(() => setSalaryRevealed(true), 2500);
@@ -201,7 +314,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
     }
   }, [currentStep]);
 
-  // Video element event listeners
+  // Video element handlers
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
     const current = videoRef.current.currentTime;
@@ -258,6 +371,10 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
   // Walkthrough navigation actions
   const handleJumpToStep = (index) => {
+    voiceService.stop();
+    if (interStepTimeoutRef.current) clearTimeout(interStepTimeoutRef.current);
+    if (progressTimerRef.current) clearInterval(progressTimerRef.current);
+
     setCurrentStep(index);
     setStepProgress(0);
     setIsWalkthroughPlaying(true);
@@ -265,32 +382,59 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
   const handleNextStep = () => {
     if (currentStep < TOTAL_STEPS - 1) {
-      setCurrentStep(currentStep + 1);
-      setStepProgress(0);
+      handleJumpToStep(currentStep + 1);
     }
   };
 
   const handlePrevStep = () => {
     if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-      setStepProgress(0);
+      handleJumpToStep(currentStep - 1);
     }
   };
 
   const handleReplayWalkthrough = () => {
-    setCurrentStep(0);
-    setStepProgress(0);
-    setIsWalkthroughPlaying(true);
+    handleJumpToStep(0);
+  };
+
+  const handleToggleVoice = () => {
+    const nextState = !voiceEnabled;
+    setVoiceEnabled(nextState);
+    voiceService.setMuted(!nextState);
+
+    if (!nextState) {
+      voiceService.stop();
+    } else {
+      // Re-trigger narration for current step
+      setTimeout(() => speakCurrentStep(), 100);
+    }
+  };
+
+  const handleVolumeChange = (newVol) => {
+    setVolume(newVol);
+    voiceService.setVolume(newVol);
+    if (newVol > 0 && !voiceEnabled) {
+      setVoiceEnabled(true);
+      voiceService.setMuted(false);
+    }
+  };
+
+  const handleEnableBlockedVoice = () => {
+    setSpeechBlocked(false);
+    setVoiceEnabled(true);
+    voiceService.setMuted(false);
+    speakCurrentStep();
   };
 
   if (!isOpen) return null;
+
+  const currentStepData = DEMO_STEPS[currentStep] || DEMO_STEPS[0];
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
-          onClose();
+          handleModalClose();
         }
       }}
       role="dialog"
@@ -310,7 +454,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
         <div className="relative rounded-[22px] bg-[#0A1128] text-white flex flex-col max-h-[92vh] overflow-hidden">
           {/* Header Bar with Three Window Dots and Monospace Title */}
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-[#070B19]/90 shrink-0">
-            {/* Window Dots */}
+            {/* Window Dots & Monospace Title */}
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[#FF5F56] shadow-xs" />
               <span className="w-3 h-3 rounded-full bg-[#FFBD2E] shadow-xs" />
@@ -322,7 +466,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
               >
                 <span>OFFERTRUST PLATFORM DEMO</span>
                 <span className="hidden sm:inline-block text-[10px] bg-[#39FF14]/15 border border-[#39FF14]/40 px-2 py-0.5 rounded-full text-[#39FF14]">
-                  FORENSIC PIPELINE v2.4
+                  VOICE NARRATION ACTIVE
                 </span>
               </span>
             </div>
@@ -333,7 +477,10 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                 <div className="hidden sm:flex items-center bg-white/10 rounded-full p-0.5 border border-white/10 text-xs">
                   <button
                     type="button"
-                    onClick={() => setActiveMode('video')}
+                    onClick={() => {
+                      voiceService.stop();
+                      setActiveMode('video');
+                    }}
                     className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all ${
                       activeMode === 'video'
                         ? 'bg-[#39FF14] text-[#0A1128] shadow-xs'
@@ -344,7 +491,10 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveMode('walkthrough')}
+                    onClick={() => {
+                      setActiveMode('walkthrough');
+                      speakCurrentStep();
+                    }}
                     className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all ${
                       activeMode === 'walkthrough'
                         ? 'bg-[#39FF14] text-[#0A1128] shadow-xs'
@@ -358,7 +508,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleModalClose}
                 aria-label="Close platform demo modal"
                 className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#39FF14]"
               >
@@ -367,7 +517,24 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
             </div>
           </div>
 
-          {/* Main Content Area: Custom Player or Interactive Walkthrough */}
+          {/* Autoplay / Blocked Audio Banner Hint */}
+          {speechBlocked && (
+            <div className="bg-[#2B2BFF] text-white px-4 py-2 text-xs flex items-center justify-between gap-3 shadow-md border-b border-white/10 shrink-0">
+              <div className="flex items-center gap-2">
+                <VolumeX className="w-4 h-4 text-[#39FF14]" />
+                <span className="font-medium">Audio was blocked by browser auto-play policy.</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleEnableBlockedVoice}
+                className="px-3 py-1 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] rounded-full font-heading font-black text-xs transition-all shadow-sm cursor-pointer"
+              >
+                Click to Enable Voice Narration
+              </button>
+            </div>
+          )}
+
+          {/* Main Content Area */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
             {activeMode === 'video' && hasVideo ? (
               /* Custom Video Player Mode */
@@ -392,7 +559,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                   className="w-full h-full object-contain cursor-pointer"
                 />
 
-                {/* Overlay Big Play Button if paused */}
                 {!videoPlaying && (
                   <button
                     type="button"
@@ -404,9 +570,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                   </button>
                 )}
 
-                {/* Custom Video Controls Bar */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/95 via-black/70 to-transparent flex flex-col gap-2 z-20 opacity-95 group-hover:opacity-100 transition-opacity">
-                  {/* Scrubber Progress Bar */}
                   <div
                     onClick={handleVideoSeek}
                     className="relative w-full h-2 bg-white/20 hover:h-2.5 rounded-full cursor-pointer transition-all overflow-hidden"
@@ -456,9 +620,9 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                 </div>
               </div>
             ) : (
-              /* Built-in Animated 6-Step Forensic Walkthrough */
-              <div className="space-y-6">
-                {/* Step Progress Indicators & Skip Controls */}
+              /* Built-in Voice-Synchronized 6-Step Walkthrough */
+              <div className="space-y-5">
+                {/* Step Progress Indicators & Controls Header */}
                 <div className="space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
@@ -466,27 +630,87 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                         STEP {currentStep + 1} OF {TOTAL_STEPS}
                       </span>
                       <h4 className="text-sm sm:text-base font-heading font-black text-white">
-                        {currentStep === 0 && '1. Offer Letter Upload & OCR Entity Parsing'}
-                        {currentStep === 1 && '2. Cryptographic SHA-256 Document Hashing'}
-                        {currentStep === 2 && '3. MCA Corporate Registry & CIN Validation'}
-                        {currentStep === 3 && '4. Corporate Domain DNS & Anti-Spoofing'}
-                        {currentStep === 4 && '5. Zero-Knowledge Salary Privacy Switch'}
-                        {currentStep === 5 && '6. Forensic Risk Score Meter & Verdict'}
+                        {currentStepData.title}
                       </h4>
                     </div>
 
-                    {/* Step Controls: Replay, Prev, Pause/Play, Next */}
-                    <div className="flex items-center gap-2 self-end sm:self-auto">
+                    {/* Step Controls: Voice, Captions, Replay, Prev, Play/Pause, Next */}
+                    <div className="flex items-center gap-2 flex-wrap self-end sm:self-auto">
+                      {/* Voice On/Off Toggle */}
+                      <button
+                        type="button"
+                        onClick={handleToggleVoice}
+                        title={voiceEnabled ? 'Mute voice narration' : 'Unmute voice narration'}
+                        aria-label={voiceEnabled ? 'Mute voice narration' : 'Enable voice narration'}
+                        className={`p-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+                          voiceEnabled
+                            ? 'bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40 shadow-[0_0_10px_rgba(57,255,20,0.2)]'
+                            : 'bg-white/10 text-slate-400 hover:text-white border border-white/10'
+                        }`}
+                      >
+                        {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                        <span className="text-[11px] font-mono font-bold hidden md:inline">
+                          {voiceEnabled ? 'Voice ON' : 'Voice OFF'}
+                        </span>
+                      </button>
+
+                      {/* Volume Slider Trigger / Container */}
+                      <div className="relative">
+                        <button
+                          type="button"
+                          onClick={() => setShowVolumeSlider(!showVolumeSlider)}
+                          title="Adjust Volume"
+                          aria-label="Adjust voice volume"
+                          className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
+                        >
+                          <Sliders className="w-3.5 h-3.5" />
+                        </button>
+
+                        {showVolumeSlider && (
+                          <div className="absolute right-0 top-full mt-2 p-3 rounded-2xl bg-[#070B19] border border-white/20 shadow-2xl z-30 flex items-center gap-2 w-36 animate-in fade-in zoom-in-95">
+                            <Volume1 className="w-3.5 h-3.5 text-slate-400" />
+                            <input
+                              type="range"
+                              min="0"
+                              max="1"
+                              step="0.05"
+                              value={volume}
+                              onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
+                              className="w-full accent-[#39FF14] cursor-pointer h-1.5 bg-white/20 rounded-lg"
+                            />
+                            <span className="text-[10px] font-mono text-white">{Math.round(volume * 100)}%</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Captions Toggle Button */}
+                      <button
+                        type="button"
+                        onClick={() => setShowCaptions(!showCaptions)}
+                        title={showCaptions ? 'Hide captions' : 'Show captions'}
+                        aria-label={showCaptions ? 'Disable captions' : 'Enable captions'}
+                        className={`p-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+                          showCaptions
+                            ? 'bg-[#2B2BFF] text-white border border-[#2B2BFF]/50 shadow-sm'
+                            : 'bg-white/10 text-slate-400 hover:text-white border border-white/10'
+                        }`}
+                      >
+                        <Subtitles className="w-3.5 h-3.5" />
+                        <span className="text-[11px] font-mono font-bold hidden md:inline">Captions</span>
+                      </button>
+
+                      {/* Replay */}
                       <button
                         type="button"
                         onClick={handleReplayWalkthrough}
                         title="Replay walkthrough from step 1"
-                        aria-label="Replay walkthrough"
+                        aria-label="Replay walkthrough from beginning"
                         className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                       </button>
 
+                      {/* Previous Step */}
                       <button
                         type="button"
                         onClick={handlePrevStep}
@@ -497,27 +721,32 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                         <SkipBack className="w-3.5 h-3.5" />
                       </button>
 
-                      {!reducedMotion && (
-                        <button
-                          type="button"
-                          onClick={() => setIsWalkthroughPlaying(!isWalkthroughPlaying)}
-                          aria-label={isWalkthroughPlaying ? 'Pause walkthrough' : 'Resume walkthrough'}
-                          className="px-3 py-1.5 rounded-xl bg-[#2B2BFF] hover:bg-[#1A1AFF] text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-                        >
-                          {isWalkthroughPlaying ? (
-                            <>
-                              <Pause className="w-3.5 h-3.5 fill-white" />
-                              <span className="hidden sm:inline">Pause</span>
-                            </>
-                          ) : (
-                            <>
-                              <Play className="w-3.5 h-3.5 fill-white" />
-                              <span className="hidden sm:inline">Resume</span>
-                            </>
-                          )}
-                        </button>
-                      )}
+                      {/* Play / Pause */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nextPlay = !isWalkthroughPlaying;
+                          setIsWalkthroughPlaying(nextPlay);
+                          if (!nextPlay) voiceService.pause();
+                          else voiceService.resume();
+                        }}
+                        aria-label={isWalkthroughPlaying ? 'Pause narration and walkthrough' : 'Resume narration and walkthrough'}
+                        className="px-3 py-1.5 rounded-xl bg-[#2B2BFF] hover:bg-[#1A1AFF] text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                      >
+                        {isWalkthroughPlaying ? (
+                          <>
+                            <Pause className="w-3.5 h-3.5 fill-white" />
+                            <span className="hidden sm:inline">Pause</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3.5 h-3.5 fill-white" />
+                            <span className="hidden sm:inline">Resume</span>
+                          </>
+                        )}
+                      </button>
 
+                      {/* Next Step */}
                       <button
                         type="button"
                         onClick={handleNextStep}
@@ -532,7 +761,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
                   {/* 6 Step Progress Bars */}
                   <div className="grid grid-cols-6 gap-2">
-                    {Array.from({ length: TOTAL_STEPS }).map((_, idx) => {
+                    {DEMO_STEPS.map((step, idx) => {
                       const isPast = idx < currentStep;
                       const isCurrent = idx === currentStep;
                       return (
@@ -540,7 +769,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                           key={idx}
                           type="button"
                           onClick={() => handleJumpToStep(idx)}
-                          aria-label={`Jump to step ${idx + 1}`}
+                          aria-label={`Jump to step ${idx + 1}: ${step.shortTitle}`}
                           className="group h-2 rounded-full bg-white/15 overflow-hidden transition-all relative cursor-pointer focus-visible:ring-1 focus-visible:ring-[#39FF14]"
                         >
                           <div
@@ -560,12 +789,11 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                 </div>
 
                 {/* Animated Walkthrough Stage Card */}
-                <div className="relative min-h-[330px] rounded-2xl bg-[#070B19] border border-white/10 p-5 sm:p-7 overflow-hidden flex flex-col justify-between shadow-inner">
-                  {/* Decorative background glow */}
+                <div className="relative min-h-[320px] rounded-2xl bg-[#070B19] border border-white/10 p-5 sm:p-7 overflow-hidden flex flex-col justify-between shadow-inner">
                   <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#2B2BFF]/10 rounded-full blur-3xl pointer-events-none" />
                   <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#39FF14]/5 rounded-full blur-3xl pointer-events-none" />
 
-                  {/* STEP 1: Candidate Uploads Offer & OCR Parsing */}
+                  {/* STEP 1: Upload & OCR */}
                   {currentStep === 0 && (
                     <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -578,10 +806,10 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                         </span>
                       </div>
 
-                      {/* Document Preview Frame with Laser Scanning Line */}
                       <div className="relative rounded-xl bg-[#0A1128] border border-white/15 p-4 overflow-hidden">
-                        {/* Scanning Laser Beam */}
-                        <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent shadow-[0_0_15px_#39FF14] animate-ocr-scan pointer-events-none" />
+                        {!reducedMotion && (
+                          <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent shadow-[0_0_15px_#39FF14] animate-ocr-scan pointer-events-none" />
+                        )}
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                           <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
@@ -627,12 +855,12 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> Candidate uploads offer document (PDF/Image). Optical Character Recognition (OCR) parses and maps text entities into structured verification variables with automated noise filtration.
+                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
                       </p>
                     </div>
                   )}
 
-                  {/* STEP 2: Cryptographic SHA-256 Document Hashing */}
+                  {/* STEP 2: SHA-256 Hashing */}
                   {currentStep === 1 && (
                     <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -664,12 +892,12 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> Document bytes are ingested into the Web Crypto SHA-256 engine. Altering even a single character in the compensation figure or candidate name produces an entirely mutated hash, exposing counterfeit letters immediately.
+                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
                       </p>
                     </div>
                   )}
 
-                  {/* STEP 3: MCA Corporate Registry & CIN Validation */}
+                  {/* STEP 3: MCA Registry Validation */}
                   {currentStep === 2 && (
                     <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -716,12 +944,12 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> Extracted Corporate Identity Number (CIN) is cross-referenced with national business registries to ensure the issuing company exists, is active, and possesses authorized hiring standing.
+                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
                       </p>
                     </div>
                   )}
 
-                  {/* STEP 4: Corporate Domain DNS & Anti-Spoofing Check */}
+                  {/* STEP 4: Email Domain DNS */}
                   {currentStep === 3 && (
                     <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -735,7 +963,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Spoofed Freemail Comparison */}
                         <div className="p-4 rounded-xl bg-red-950/30 border border-red-500/40 space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-mono font-bold text-red-400 uppercase">Scam Impersonator Heuristic</span>
@@ -747,7 +974,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                           </p>
                         </div>
 
-                        {/* Verified Corporate Domain */}
                         <div className="p-4 rounded-xl bg-[#39FF14]/10 border border-[#39FF14]/40 space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase">Authentic Corporate Domain</span>
@@ -761,12 +987,12 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> Scans signatory email against corporate domain MX records. Freemail senders and bogus domains are instantly flagged to prevent deposit extortion scams.
+                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
                       </p>
                     </div>
                   )}
 
-                  {/* STEP 5: Zero-Knowledge Salary Privacy Switch */}
+                  {/* STEP 5: Salary Confidentiality */}
                   {currentStep === 4 && (
                     <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -792,7 +1018,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                             </div>
                           </div>
 
-                          {/* Interactive Consent Toggle */}
                           <div className="flex items-center gap-3">
                             <span className="text-xs font-mono text-slate-300">
                               {salaryRevealed ? 'Consent: GRANTED' : 'Consent: MASKED'}
@@ -828,12 +1053,12 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> Candidates hold sovereign authority over their compensation history. Verified CTC is masked from external queries until the candidate explicitly toggles disclosure consent.
+                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
                       </p>
                     </div>
                   )}
 
-                  {/* STEP 6: Forensic Risk Score Meter & Verdict */}
+                  {/* STEP 6: Risk Report & Verdict */}
                   {currentStep === 5 && (
                     <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -847,7 +1072,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-xl bg-[#0A1128] border border-white/15 p-5">
-                        {/* Score Dial */}
                         <div className="sm:col-span-5 flex flex-col items-center justify-center text-center p-3 border-b sm:border-b-0 sm:border-r border-white/10">
                           <div className="relative w-28 h-28 rounded-full border-4 border-[#39FF14] flex items-center justify-center shadow-[0_0_30px_rgba(57,255,20,0.4)]">
                             <span className="text-3xl font-heading font-black text-white">96%</span>
@@ -857,7 +1081,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                           </span>
                         </div>
 
-                        {/* Verdict Details */}
                         <div className="sm:col-span-7 space-y-3">
                           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/50 text-[#39FF14] text-xs font-heading font-black">
                             <CheckCircle2 className="w-4 h-4" />
@@ -879,10 +1102,22 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                             </p>
                           </div>
 
+                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono">
+                            <div className="flex items-center gap-2 text-[#39FF14]">
+                              <QrCode className="w-4 h-4 shrink-0 text-[#39FF14]" />
+                              <span className="font-bold">Digital QR Seal</span>
+                            </div>
+                            <span className="hidden sm:inline text-white/30">•</span>
+                            <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+                              <Bell className="w-3.5 h-3.5 text-[#39FF14]" />
+                              <span>Real-time alert dispatched to Candidate & HR</span>
+                            </div>
+                          </div>
+
                           <div className="flex flex-wrap items-center gap-2 pt-1">
                             <Link
                               to="/verify-offer"
-                              onClick={onClose}
+                              onClick={handleModalClose}
                               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] font-heading font-black text-xs rounded-full shadow-[0_0_15px_rgba(57,255,20,0.5)] transition-all hover:scale-105 active:scale-95"
                             >
                               <span>Launch Verification Now</span>
@@ -891,7 +1126,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
                             <Link
                               to="/blacklist-directory"
-                              onClick={onClose}
+                              onClick={handleModalClose}
                               className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white font-mono text-xs rounded-full transition-all"
                             >
                               <span>Blacklist Directory</span>
@@ -902,14 +1137,34 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                       </div>
 
                       <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> Multi-vector analysis completes. An official, tamper-evident cryptographic Verification Certificate is generated and accessible on the candidate's personal vault.
+                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
                       </p>
                     </div>
                   )}
 
-                  {/* Subtitle Caption */}
+                  {/* Subtitle / Closed Caption Box when enabled */}
+                  {showCaptions && (
+                    <div className="mt-4 p-3.5 rounded-xl bg-black/75 border border-[#39FF14]/30 backdrop-blur-md text-xs font-medium text-white shadow-lg animate-in fade-in flex items-start gap-2.5">
+                      <div className="w-5 h-5 rounded-md bg-[#39FF14]/20 border border-[#39FF14]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#39FF14]">
+                        <Subtitles className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="space-y-0.5">
+                        <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase tracking-wider block">
+                          SPOKEN NARRATION (STEP {currentStep + 1}):
+                        </span>
+                        <p className="leading-relaxed text-slate-100 italic">
+                          "{currentStepData.narration}"
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Simulator Footer Status */}
                   <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                    <span>OfferTrust Real-Time Verification Simulator</span>
+                    <span className="flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#39FF14]" />
+                      <span>Speech Engine: {voiceEnabled ? activeVoiceLabel : 'Muted'}</span>
+                    </span>
                     <span className="text-[#39FF14]">{Math.round(((currentStep + 1) / TOTAL_STEPS) * 100)}% Complete</span>
                   </div>
                 </div>
@@ -920,27 +1175,27 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
           {/* Bottom Persistent Status Bar with Subtly Pulsing Status Indicators */}
           <div className="px-5 py-3 border-t border-white/10 bg-[#070B19]/95 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-300 shrink-0">
             <div className="flex items-center gap-4 sm:gap-6">
-              {/* SHA-256 Engine: Online */}
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14] animate-status-pulse" />
                 <span>SHA-256 Engine: Online</span>
               </div>
 
-              {/* MCA Registry: Synced */}
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14] animate-status-pulse" />
                 <span>MCA Registry: Synced</span>
               </div>
 
-              {/* DNS Guard: Active */}
               <div className="hidden sm:flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14] animate-status-pulse" />
                 <span>DNS Guard: Active</span>
               </div>
             </div>
 
-            <div className="text-[10px] text-slate-400">
-              Press <kbd className="px-1.5 py-0.5 rounded-md bg-white/10 text-white font-bold">Esc</kbd> to close
+            <div className="flex items-center gap-3 text-[10px] text-slate-400 font-mono">
+              <span className="hidden sm:inline">Pace: 0.95 Rate</span>
+              <span>
+                Press <kbd className="px-1.5 py-0.5 rounded-md bg-white/10 text-white font-bold">Esc</kbd> to close
+              </span>
             </div>
           </div>
         </div>
