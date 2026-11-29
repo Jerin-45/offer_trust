@@ -27,6 +27,7 @@ import { UserProfilePage } from './pages/UserProfilePage';
 import { PrivacySettingsPage } from './pages/PrivacySettingsPage';
 import { SystemArchitecturePage } from './pages/SystemArchitecturePage';
 import { SmoothScroll } from './components/common/SmoothScroll';
+import { OfferTrustAIChatbot } from './components/chatbot/OfferTrustAIChatbot';
 
 export default function App() {
   return (
@@ -102,6 +103,9 @@ export default function App() {
               {/* Fallback to Home */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+
+            {/* Global AI Chatbot Assistant for Website Questions */}
+            <OfferTrustAIChatbot />
           </BrowserRouter>
         </SmoothScroll>
       </NotificationProvider>
