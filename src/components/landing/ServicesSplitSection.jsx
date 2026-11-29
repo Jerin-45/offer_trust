@@ -1,21 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   Play,
-  X,
   ShieldCheck,
-  Fingerprint,
   Building2,
-  Lock,
   ArrowRight,
-  ExternalLink,
   Sparkles
 } from 'lucide-react';
+import { PlatformDemoModal } from './PlatformDemoModal';
 
 export function ServicesSplitSection() {
   const [isPlayingDemo, setIsPlayingDemo] = useState(false);
+  const playButtonRef = useRef(null);
 
   const checklistItems = [
     'Automated SHA-256 fingerprint matching catches altered compensation and fake designation lines.',
@@ -98,7 +96,20 @@ export function ServicesSplitSection() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6"
           >
-            <div className="relative rounded-3xl p-3 bg-gradient-to-tr from-[#2B2BFF] via-[#39FF14]/40 to-[#2B2BFF] shadow-[0_20px_60px_rgba(43,43,255,0.25)]">
+            <div
+              onClick={() => setIsPlayingDemo(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsPlayingDemo(true);
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-haspopup="dialog"
+              aria-label="Open OfferTrust Platform Demo Walkthrough"
+              className="relative rounded-3xl p-3 bg-gradient-to-tr from-[#2B2BFF] via-[#39FF14]/40 to-[#2B2BFF] shadow-[0_20px_60px_rgba(43,43,255,0.25)] hover:shadow-[0_25px_70px_rgba(57,255,20,0.4)] transition-all duration-300 hover:scale-[1.015] active:scale-[0.99] cursor-pointer group focus-visible:ring-2 focus-visible:ring-[#39FF14]"
+            >
               {/* Inner Dashboard Preview Frame */}
               <div className="relative rounded-2xl overflow-hidden bg-[#0A1128] text-white aspect-[16/10] flex flex-col justify-between p-6">
                 {/* Simulated Glass UI Header */}
@@ -106,7 +117,7 @@ export function ServicesSplitSection() {
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
                     <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14]"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#39FF14] shadow-[0_0_6px_#39FF14]"></span>
                     <span className="text-xs font-mono text-slate-400 font-bold ml-2">OFFERTRUST PLATFORM DEMO</span>
                   </div>
                   <span className="text-[10px] font-mono font-bold text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/40">
@@ -117,15 +128,19 @@ export function ServicesSplitSection() {
                 {/* Center Glowing Play Button */}
                 <div className="my-auto flex flex-col items-center justify-center space-y-3">
                   <button
+                    ref={playButtonRef}
                     type="button"
-                    onClick={() => setIsPlayingDemo(true)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsPlayingDemo(true);
+                    }}
                     aria-label="Play Verification Demo"
-                    className="relative group w-20 h-20 rounded-full bg-[#39FF14] text-[#0A1128] flex items-center justify-center shadow-[0_0_35px_rgba(57,255,20,0.7)] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                    className="relative group/btn w-20 h-20 rounded-full bg-[#39FF14] text-[#0A1128] flex items-center justify-center shadow-[0_0_35px_rgba(57,255,20,0.7)] group-hover:scale-110 active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#39FF14] opacity-40"></span>
                     <Play className="w-8 h-8 fill-[#0A1128] ml-1" />
                   </button>
-                  <p className="text-xs font-mono font-bold text-white tracking-wider">
+                  <p className="text-xs font-mono font-bold text-white tracking-wider group-hover:text-[#39FF14] transition-colors">
                     CLICK TO WATCH INTERACTIVE DEMO
                   </p>
                   <p className="text-[11px] text-slate-400">
@@ -136,11 +151,11 @@ export function ServicesSplitSection() {
                 {/* Bottom Status Banner */}
                 <div className="flex items-center justify-between pt-3 border-t border-white/10 text-[11px] font-mono text-slate-300">
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#39FF14]" />
+                    <span className="w-2 h-2 rounded-full bg-[#39FF14] animate-status-pulse" />
                     <span>SHA-256 Engine: Online</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Building2 className="w-3.5 h-3.5 text-[#39FF14]" />
+                    <span className="w-2 h-2 rounded-full bg-[#39FF14] animate-status-pulse" />
                     <span>MCA Registry: Synced</span>
                   </div>
                 </div>
@@ -150,83 +165,12 @@ export function ServicesSplitSection() {
         </div>
       </div>
 
-      {/* Interactive Video / Product Tour Modal */}
-      {isPlayingDemo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-3xl bg-[#0A1128] border border-royal-500/30 rounded-3xl p-6 sm:p-8 text-white shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#2B2BFF] flex items-center justify-center text-white">
-                  <Play className="w-4 h-4 fill-white" />
-                </div>
-                <div>
-                  <h3 className="text-base font-heading font-black text-white">Interactive Verification Demo</h3>
-                  <p className="text-xs text-slate-400 font-mono">Live Walkthrough of Offer Letter Integrity Verification</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsPlayingDemo(false)}
-                className="p-1.5 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Interactive Step-by-Step Simulation */}
-            <div className="space-y-4">
-              <div className="bg-slate-900 p-4 rounded-2xl border border-white/10 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase">Step 1: Document Upload</span>
-                  <p className="text-sm font-heading font-bold text-white">Candidate uploads sample PDF offer letter</p>
-                  <p className="text-xs text-slate-400 font-mono">Hash computed: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
-                </div>
-                <span className="text-xs font-mono font-bold px-3 py-1 bg-[#39FF14]/20 text-[#39FF14] rounded-full border border-[#39FF14]/40">
-                  PASSED ✓
-                </span>
-              </div>
-
-              <div className="bg-slate-900 p-4 rounded-2xl border border-white/10 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase">Step 2: OCR Entity Extraction</span>
-                  <p className="text-sm font-heading font-bold text-white">Extracts claimed organization: Tata Consultancy Services</p>
-                  <p className="text-xs text-slate-400 font-mono">Corporate CIN matched: L22210MH1995PLC084781 (Valid Registered Entity)</p>
-                </div>
-                <span className="text-xs font-mono font-bold px-3 py-1 bg-[#39FF14]/20 text-[#39FF14] rounded-full border border-[#39FF14]/40">
-                  MATCHED ✓
-                </span>
-              </div>
-
-              <div className="bg-slate-900 p-4 rounded-2xl border border-white/10 flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase">Step 3: Impersonation & Scam Screening</span>
-                  <p className="text-sm font-heading font-bold text-white">Email domain scanned for spoofed freemail syntax</p>
-                  <p className="text-xs text-slate-400 font-mono">Zero fee requests detected. Official HR signatory confirmed.</p>
-                </div>
-                <span className="text-xs font-mono font-bold px-3 py-1 bg-[#39FF14]/20 text-[#39FF14] rounded-full border border-[#39FF14]/40">
-                  CLEARED ✓
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
-              <button
-                type="button"
-                onClick={() => setIsPlayingDemo(false)}
-                className="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full text-xs font-mono font-bold cursor-pointer"
-              >
-                Close Preview
-              </button>
-              <Link
-                to="/verify-offer"
-                className="px-6 py-2.5 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] rounded-full text-xs font-heading font-black shadow-glow-green cursor-pointer"
-              >
-                Launch Verification Now →
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Production-grade Platform Demo Modal with Video Detection & 6-Step Walkthrough */}
+      <PlatformDemoModal
+        isOpen={isPlayingDemo}
+        onClose={() => setIsPlayingDemo(false)}
+        triggerRef={playButtonRef}
+      />
     </section>
   );
 }
