@@ -43,7 +43,6 @@ export function AdminDashboard() {
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('overview');
-  const [adminSearchTerm, setAdminSearchTerm] = useState('');
   
   // In-App Accessible Modal States (replaces browser prompts)
   const [companyToReject, setCompanyToReject] = useState(null);

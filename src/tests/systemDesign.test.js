@@ -6,17 +6,13 @@ import assert from 'node:assert/strict';
 
 import { rateLimiter } from '../architecture/rateLimiter.js';
 import { cacheManager, CACHE_NAMESPACES } from '../architecture/cacheManager.js';
-import { circuitBreakers, CIRCUIT_STATES } from '../architecture/circuitBreaker.js';
 import { withTimeout, TimeoutError } from '../architecture/timeoutWrapper.js';
 import { executeWithRetry, isTransientError } from '../architecture/retryHandler.js';
 import { calculateBackoffWithJitter } from '../architecture/backoff.js';
 import { idempotencyService } from '../architecture/idempotencyService.js';
 import { sanitizeString, sanitizePayload, validateFileUpload } from '../architecture/sanitizer.js';
 import { apiGateway, USER_ROLES } from '../architecture/apiGateway.js';
-import { eventBus, DOMAIN_EVENTS } from '../architecture/eventBus.js';
-import { messageQueue, JOB_STATUS, JOB_TYPES } from '../architecture/messageQueue.js';
 import { analyzeOfferLetter } from '../services/aiVerificationService.js';
-import { calculateTextSimilarity } from '../services/hashingService.js';
 import { INITIAL_COMPANIES, INITIAL_OFFERS } from '../data/initialDatabase.js';
 
 // =========================================================================
@@ -57,6 +53,15 @@ test('2. Candidate and HR Permissions - API Gateway RBAC Enforcement', async () 
   });
   assert.equal(candUploadRes.success, true);
   assert.equal(candUploadRes.statusCode, 200);
+
+  // HR calling HR endpoint -> ALLOWED
+  const hrCallRes = await apiGateway.handleRequest({
+    method: 'POST',
+    path: '/hr/fraud/respond',
+    user: hrUser,
+    payload: { reportId: 'FR-101', response: 'Legitimate Offer' }
+  });
+  assert.equal(hrCallRes.success, true);
 
   // Candidate attempting to call HR-only endpoint -> FORBIDDEN (HTTP 403)
   const candHrAttempt = await apiGateway.handleRequest({

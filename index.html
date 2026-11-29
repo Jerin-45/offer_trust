@@ -3,6 +3,13 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="description" content="VerifyHire – A transparent, cryptographic, and verified recruitment offer letter authentication portal. Detect altered compensation, fake corporate domains, and unauthorized recruitment." />
+  <meta name="keywords" content="recruitment fraud prevention, offer letter verification, SHA-256 document fingerprinting, MCA CIN check, candidate salary privacy, recruitment security" />
+  <meta name="theme-color" content="#2B2BFF" />
+  
+  <!-- Content Security Policy (CSP) for Enhanced Security -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https: ws: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232B2BFF'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z' fill='%2339FF14'/></svg>" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,8 +37,13 @@
 </head>
 
 <body class="bg-[#F4F7FF] text-[#0A1128] dark:bg-[#070B19] dark:text-white font-sans antialiased selection:bg-[#39FF14] selection:text-[#0A1128] overflow-x-hidden transition-colors duration-300">
+  <!-- Accessibility: Skip to Main Content Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#2B2BFF] focus:text-white focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-[#39FF14] font-mono text-sm font-bold shadow-lg">
+    Skip to main content
+  </a>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
 </html>
+

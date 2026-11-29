@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useDatabase } from '../context/DatabaseContext';
 import { useNotification } from '../context/NotificationContext';
@@ -38,7 +38,6 @@ export function MyReportsPage() {
     reopenReport
   } = useDatabase();
   const { addToast } = useNotification();
-  const navigate = useNavigate();
 
   // Search, filter, and sorting states
   const [searchTerm, setSearchTerm] = useState('');
@@ -50,7 +49,6 @@ export function MyReportsPage() {
   const [selectedReport, setSelectedReport] = useState(null);
 
   // Additional evidence and reply state
-  const [newEvidenceFile, setNewEvidenceFile] = useState(null);
   const [replyMessage, setReplyMessage] = useState('');
   const [reopenReason, setReopenReason] = useState('');
   const [showReopenModal, setShowReopenModal] = useState(false);

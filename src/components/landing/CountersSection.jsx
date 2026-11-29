@@ -12,7 +12,6 @@ function AnimatedCounter({ end, duration = 2, suffix = '' }) {
     if (!isInView) return;
 
     let start = 0;
-    const stepTime = Math.abs(Math.floor((duration * 1000) / end));
     const increment = Math.max(1, Math.floor(end / (duration * 60)));
 
     const timer = setInterval(() => {

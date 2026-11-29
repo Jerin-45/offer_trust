@@ -23,7 +23,27 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true
+  },
+  build: {
+    target: 'esnext',
+    minify: 'esbuild',
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('jspdf') || id.includes('html2canvas') || id.includes('dompurify')) {
+              return 'vendor-pdf'
+            }
+            if (id.includes('tesseract.js')) {
+              return 'vendor-ocr'
+            }
+          }
+        }
+      }
+    }
   }
 })
+
 
 

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useDatabase } from '../context/DatabaseContext';
 import { useAuth } from '../context/AuthContext';
 import { useNotification } from '../context/NotificationContext';
@@ -37,7 +37,6 @@ import {
 export function VerifyOfferPage() {
   const [searchParams] = useSearchParams();
   const offerId = searchParams.get('id');
-  const navigate = useNavigate();
 
   const { offers, companies, toggleSalaryConsent } = useDatabase();
   const { currentUser } = useAuth();

@@ -29,7 +29,7 @@ import {
 
 export function Navbar() {
   const { currentUser, logout, loginAs } = useAuth();
-  const { theme, isNightMode, toggleTheme } = useTheme();
+  const { isNightMode, setTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
 

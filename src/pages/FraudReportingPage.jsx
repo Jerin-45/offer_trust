@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useDatabase } from '../context/DatabaseContext';
 import { useNotification } from '../context/NotificationContext';
@@ -33,7 +33,6 @@ import {
 
 export function FraudReportingPage() {
   const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
   const { currentUser } = useAuth();
   const { reports, submitReport, fraudReports } = useDatabase();
   const { addToast } = useNotification();

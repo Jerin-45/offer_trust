@@ -33,6 +33,6 @@ export async function executeAtomicBatch(operations = []) {
       }
     }
 
-    throw new Error(`AtomicTransactionAborted: Multi-step transaction rolled back due to error: ${err.message}`);
+    throw new Error(`AtomicTransactionAborted: Multi-step transaction rolled back due to error: ${err.message}`, { cause: err });
   }
 }

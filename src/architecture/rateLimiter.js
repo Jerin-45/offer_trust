@@ -91,7 +91,7 @@ class RateLimiter {
    * Retrieves current metrics for monitoring dashboard
    */
   getMetrics() {
-    let totalTrackedClients = this.storage.size;
+    const totalTrackedClients = this.storage.size;
     return {
       status: 'ACTIVE',
       totalTrackedBuckets: totalTrackedClients,

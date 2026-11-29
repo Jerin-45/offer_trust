@@ -942,7 +942,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                   <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
                     <span className="flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-[#39FF14]" />
-                      <span>Speech Engine: {voiceEnabled ? activeVoiceLabel : 'Muted'}</span>
+                      <span>Speech Engine: {voiceEnabled ? (isSpeaking ? `${activeVoiceLabel} (Active)` : activeVoiceLabel) : 'Muted'}</span>
                     </span>
                     <span className="text-[#39FF14]">{Math.round(((currentStep + 1) / TOTAL_STEPS) * 100)}% Complete</span>
                   </div>

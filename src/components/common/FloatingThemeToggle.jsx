@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Sparkles } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
 export function FloatingThemeToggle() {
-  const { isNightMode, setDayMode, setNightMode, toggleTheme } = useTheme();
+  const { isNightMode, setDayMode, setNightMode } = useTheme();
   const [isHovered, setIsHovered] = useState(false);
 
   return (

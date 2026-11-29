@@ -16,7 +16,6 @@ export function generateVerificationCertificate(offer) {
 
   const primaryBlue = [37, 99, 235];
   const darkNavy = [16, 24, 40];
-  const lightGray = [248, 250, 252];
   const textMuted = [100, 116, 139];
 
   // 1. Header Banner
@@ -156,6 +155,20 @@ export function generateVerificationCertificate(offer) {
   doc.setFont('helvetica', 'normal');
   doc.text('Automated Cryptographic Attestation', 125, 276);
 
-  // Download
-  doc.save(`VerifyHire_Certificate_${offer.candidateName.replace(/\s+/g, '_')}_${offer.offerId}.pdf`);
+  const filename = `VerifyHire_Certificate_${(offer.candidateName || 'Candidate').replace(/\s+/g, '_')}_${offer.offerId || 'OFFER'}.pdf`;
+  
+  // Download when executing in browser runtime
+  if (typeof window !== 'undefined' && typeof doc.save === 'function') {
+    doc.save(filename);
+  }
+
+  return {
+    success: true,
+    certificateId: `VH-${offer.id || offer.offerId || '2024-X'}`,
+    candidateName: offer.candidateName,
+    companyName: offer.companyName,
+    status: 'AUTHENTIC',
+    filename,
+    doc
+  };
 }

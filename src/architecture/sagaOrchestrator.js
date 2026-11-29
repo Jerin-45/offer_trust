@@ -53,7 +53,7 @@ export class OfferVerificationSaga {
         console.error(`[Saga: ${this.sagaId}] Step "${step.name}" failed: ${err.message}. Starting compensating actions...`);
         await this._compensate();
         this.status = SAGA_STATES.FAILED;
-        throw new Error(`SagaExecutionFailed on step "${step.name}": ${err.message}`);
+        throw new Error(`SagaExecutionFailed on step "${step.name}": ${err.message}`, { cause: err });
       }
     }
 

@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { useDatabase } from '../context/DatabaseContext';
 import { useNotification } from '../context/NotificationContext';
 import { DashboardLayout } from '../components/dashboard/DashboardLayout';
 import { StatusBadge } from '../components/common/Badge';
@@ -10,7 +8,6 @@ import { circuitBreakers } from '../architecture/circuitBreaker';
 import { messageQueue, JOB_TYPES } from '../architecture/messageQueue';
 import { eventBus } from '../architecture/eventBus';
 import { cronEngine, CRON_SCHEDULES } from '../architecture/cronEngine';
-import { idempotencyService } from '../architecture/idempotencyService';
 import { getSystemHealthReport } from '../architecture/healthCheck';
 import {
   Server,
@@ -34,11 +31,9 @@ import {
 } from 'lucide-react';
 
 export function SystemArchitecturePage() {
-  const { currentUser } = useAuth();
-  const { offers, auditLogs } = useDatabase();
   const { addToast } = useNotification();
 
-  const [tick, setTick] = useState(0);
+  const [_tick, setTick] = useState(0);
   const [activeTab, setActiveTab] = useState('checklist'); // 'checklist' | 'telemetry' | 'simulation'
 
   // Refresh live telemetry every 3 seconds
@@ -52,8 +47,6 @@ export function SystemArchitecturePage() {
   const rateMetrics = rateLimiter.getMetrics();
   const queueMetrics = messageQueue.getMetrics();
   const eventMetrics = eventBus.getMetrics();
-  const cronMetrics = cronEngine.getMetrics();
-  const idemMetrics = idempotencyService.getMetrics();
 
   // 20 System Design Concepts Checklist
   const SYSTEM_DESIGN_CHECKLIST = [
@@ -105,7 +98,7 @@ export function SystemArchitecturePage() {
   };
 
   const handleEnqueueAsyncJob = () => {
-    messageQueue.registerWorker(JOB_TYPES.OCR_EXTRACT, async (payload) => {
+    messageQueue.registerWorker(JOB_TYPES.OCR_EXTRACT, async (_payload) => {
       await new Promise(r => setTimeout(r, 800));
       return { success: true, extractedCharacters: 1420 };
     });

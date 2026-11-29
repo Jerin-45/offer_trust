@@ -71,7 +71,6 @@ export function CandidateDashboard() {
   const verifiedCount = userOffers.filter(o => o.status === 'Verified').length;
   const suspiciousCount = userOffers.filter(o => o.status === 'Suspicious').length;
   const duplicateCount = userOffers.filter(o => o.status === 'Duplicate Detected').length;
-  const reviewCount = userOffers.filter(o => o.status === 'Needs Manual Review').length;
 
   const handleConsentChange = (offerId, newState) => {
     toggleSalaryConsent(offerId, newState, currentUser);

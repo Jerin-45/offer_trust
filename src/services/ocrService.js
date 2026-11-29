@@ -137,7 +137,7 @@ export function parseOfferText(rawText) {
   const salaryMatch = rawText.match(/(?:₹|INR|Rs\.?|CTC|compensation|annual salary)\s*:?\s*([0-9,.]+)\s*(?:lakhs?|lpa|per annum|\/year)?/i);
   if (salaryMatch) {
     const numStr = salaryMatch[1].replace(/,/g, '');
-    let val = parseFloat(numStr);
+    const val = parseFloat(numStr);
     if (val < 100) {
       // e.g. "38.5 LPA"
       result.rawSalaryValue = Math.round(val * 100000);

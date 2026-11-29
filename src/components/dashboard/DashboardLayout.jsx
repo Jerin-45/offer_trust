@@ -22,7 +22,9 @@ export function DashboardLayout({ title, subtitle, children, actions }) {
       const next = !prev;
       try {
         localStorage.setItem('offertrust_sidebar_collapsed', String(next));
-      } catch {}
+      } catch {
+        // Ignored: storage restricted
+      }
       return next;
     });
   };

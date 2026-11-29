@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useDatabase } from '../context/DatabaseContext';
 import { useNotification } from '../context/NotificationContext';
@@ -49,7 +49,6 @@ export function AdminReportsPage() {
     escalateReportToBlacklist
   } = useDatabase();
   const { addToast } = useNotification();
-  const navigate = useNavigate();
 
   const allReports = useMemo(() => reports || fraudReports || [], [reports, fraudReports]);
 
@@ -71,7 +70,6 @@ export function AdminReportsPage() {
   const [showResolveModal, setShowResolveModal] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [showBlacklistModal, setShowBlacklistModal] = useState(false);
-  const [blacklistRationale, setBlacklistRationale] = useState('');
 
   // Statistics calculation
   const stats = useMemo(() => {

@@ -71,7 +71,7 @@ class MessageQueue {
     this.isProcessing = true;
 
     try {
-      for (const [jobId, job] of this.jobs.entries()) {
+      for (const job of this.jobs.values()) {
         if (job.status === JOB_STATUS.QUEUED) {
           await this._executeJob(job);
         }

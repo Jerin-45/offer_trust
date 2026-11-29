@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Fingerprint, Copy, Check } from 'lucide-react';
 
-export function FingerprintBadge({ hash, size = 'md' }) {
+export function FingerprintBadge({ hash, size: _size = 'md' }) {
   const [copied, setCopied] = useState(false);
 
   const displayHash = hash || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';

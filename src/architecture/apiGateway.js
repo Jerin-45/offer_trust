@@ -195,8 +195,12 @@ apiGateway.register('POST /candidate/consent/toggle', async (req) => {
   return { success: true, offerId: req.payload?.offerId, consentShared: req.payload?.consentShared };
 });
 
-apiGateway.register('POST /candidate/fraud/report', async (req) => {
+apiGateway.register('POST /candidate/fraud/report', async (_req) => {
   return { success: true, trackingId: `FR-${Math.floor(10000 + Math.random() * 90000)}`, status: 'Pending' };
+});
+
+apiGateway.register('POST /hr/fraud/respond', async (req) => {
+  return { success: true, reportId: req.payload?.reportId, response: req.payload?.response };
 });
 
 apiGateway.register('POST /admin/company/approve', async (req) => {

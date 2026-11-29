@@ -10,7 +10,6 @@ import {
 import { createAuditLogEntry } from '../services/auditLogger';
 import { cacheManager, CACHE_NAMESPACES } from '../architecture/cacheManager';
 import { eventBus, DOMAIN_EVENTS } from '../architecture/eventBus';
-import { idempotencyService } from '../architecture/idempotencyService';
 
 const DatabaseContext = createContext(null);
 

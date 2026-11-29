@@ -114,7 +114,7 @@ export function AuthProvider({ children }) {
     return { success: true, user: newUser };
   };
 
-  const register = async ({ name, email, password, role = 'candidate', companyName = '', title = '', cin = '' }) => {
+  const register = async ({ name, email, password: _password, role = 'candidate', companyName = '', title = '', cin = '' }) => {
     setLoading(true);
     await new Promise(r => setTimeout(r, 400));
 
