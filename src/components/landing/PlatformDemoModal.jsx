@@ -9,7 +9,6 @@ import {
   SkipBack,
   Volume2,
   VolumeX,
-  Maximize,
   X,
   ShieldCheck,
   Building2,
@@ -41,20 +40,6 @@ const TOTAL_STEPS = DEMO_STEPS.length;
 
 export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
   const modalRef = useRef(null);
-  const videoRef = useRef(null);
-  const playerContainerRef = useRef(null);
-
-  // Video availability state
-  const [hasVideo, setHasVideo] = useState(false);
-  const [videoChecked, setVideoChecked] = useState(false);
-  const [activeMode, setActiveMode] = useState('walkthrough'); // 'video' | 'walkthrough'
-
-  // Custom Video Player Controls
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [videoMuted, setVideoMuted] = useState(true);
-  const [videoProgress, setVideoProgress] = useState(0);
-  const [videoDuration, setVideoDuration] = useState(0);
-  const [videoCurrentTime, setVideoCurrentTime] = useState(0);
 
   // Walkthrough State
   const [currentStep, setCurrentStep] = useState(0);
@@ -85,39 +70,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
-
-  // Check if video file exists at /videos/offertrust-demo.mp4
-  useEffect(() => {
-    if (!isOpen) return;
-
-    let isMounted = true;
-    const checkVideo = async () => {
-      try {
-        const response = await fetch('/videos/offertrust-demo.mp4', { method: 'HEAD' });
-        if (isMounted) {
-          if (response.ok) {
-            setHasVideo(true);
-            setActiveMode('video');
-          } else {
-            setHasVideo(false);
-            setActiveMode('walkthrough');
-          }
-          setVideoChecked(true);
-        }
-      } catch (err) {
-        if (isMounted) {
-          setHasVideo(false);
-          setActiveMode('walkthrough');
-          setVideoChecked(true);
-        }
-      }
-    };
-
-    checkVideo();
-    return () => {
-      isMounted = false;
-    };
-  }, [isOpen]);
 
   // Lock body scroll and trap keyboard focus inside modal
   useEffect(() => {
@@ -192,7 +144,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
   // Synchronized Voice Narration & Step Advancement
   const speakCurrentStep = () => {
-    if (!isOpen || activeMode !== 'walkthrough' || !isWalkthroughPlaying) {
+    if (!isOpen || !isWalkthroughPlaying) {
       return;
     }
 
@@ -290,7 +242,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
 
   // Re-run speech whenever step changes or walkthrough plays
   useEffect(() => {
-    if (!isOpen || activeMode !== 'walkthrough') return;
+    if (!isOpen) return;
 
     if (isWalkthroughPlaying) {
       speakCurrentStep();
@@ -302,7 +254,7 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
       if (interStepTimeoutRef.current) clearTimeout(interStepTimeoutRef.current);
       if (progressTimerRef.current) clearInterval(progressTimerRef.current);
     };
-  }, [isOpen, activeMode, currentStep, isWalkthroughPlaying, voiceEnabled]);
+  }, [isOpen, currentStep, isWalkthroughPlaying, voiceEnabled]);
 
   // Reset salary toggle state when on step 4 (Salary Confidentiality)
   useEffect(() => {
@@ -313,61 +265,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
       setSalaryRevealed(false);
     }
   }, [currentStep]);
-
-  // Video element handlers
-  const handleTimeUpdate = () => {
-    if (!videoRef.current) return;
-    const current = videoRef.current.currentTime;
-    const duration = videoRef.current.duration || 1;
-    setVideoCurrentTime(current);
-    setVideoProgress((current / duration) * 100);
-  };
-
-  const handleLoadedMetadata = () => {
-    if (!videoRef.current) return;
-    setVideoDuration(videoRef.current.duration || 0);
-  };
-
-  const toggleVideoPlay = () => {
-    if (!videoRef.current) return;
-    if (videoPlaying) {
-      videoRef.current.pause();
-      setVideoPlaying(false);
-    } else {
-      videoRef.current.play();
-      setVideoPlaying(true);
-    }
-  };
-
-  const toggleVideoMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !videoMuted;
-    setVideoMuted(!videoMuted);
-  };
-
-  const handleVideoSeek = (e) => {
-    if (!videoRef.current || !videoDuration) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const pos = (e.clientX - rect.left) / rect.width;
-    const targetTime = pos * videoDuration;
-    videoRef.current.currentTime = targetTime;
-    setVideoProgress(pos * 100);
-  };
-
-  const handleFullscreen = () => {
-    if (!playerContainerRef.current) return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen();
-    } else {
-      playerContainerRef.current.requestFullscreen();
-    }
-  };
-
-  const formatTime = (seconds) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-  };
 
   // Walkthrough navigation actions
   const handleJumpToStep = (index) => {
@@ -471,41 +368,8 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
               </span>
             </div>
 
-            {/* Top Right Controls: Switch Mode (if video exists) & Close */}
+            {/* Top Right Controls: Close */}
             <div className="flex items-center gap-2">
-              {hasVideo && (
-                <div className="hidden sm:flex items-center bg-white/10 rounded-full p-0.5 border border-white/10 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      voiceService.stop();
-                      setActiveMode('video');
-                    }}
-                    className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all ${
-                      activeMode === 'video'
-                        ? 'bg-[#39FF14] text-[#0A1128] shadow-xs'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    Custom Video
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveMode('walkthrough');
-                      speakCurrentStep();
-                    }}
-                    className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold transition-all ${
-                      activeMode === 'walkthrough'
-                        ? 'bg-[#39FF14] text-[#0A1128] shadow-xs'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    Walkthrough
-                  </button>
-                </div>
-              )}
-
               <button
                 type="button"
                 onClick={handleModalClose}
@@ -534,96 +398,11 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
             </div>
           )}
 
-          {/* Main Content Area */}
+          {/* Main Content Area: Built-in Voice-Synchronized 6-Step Walkthrough */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
-            {activeMode === 'video' && hasVideo ? (
-              /* Custom Video Player Mode */
-              <div
-                ref={playerContainerRef}
-                className="relative rounded-2xl overflow-hidden bg-black aspect-video flex flex-col justify-between border border-white/15 group"
-              >
-                <video
-                  ref={videoRef}
-                  src="/videos/offertrust-demo.mp4"
-                  poster="/videos/demo-poster.jpg"
-                  autoPlay
-                  muted={videoMuted}
-                  playsInline
-                  preload="metadata"
-                  onTimeUpdate={handleTimeUpdate}
-                  onLoadedMetadata={handleLoadedMetadata}
-                  onEnded={() => setVideoPlaying(false)}
-                  onPlay={() => setVideoPlaying(true)}
-                  onPause={() => setVideoPlaying(false)}
-                  onClick={toggleVideoPlay}
-                  className="w-full h-full object-contain cursor-pointer"
-                />
-
-                {!videoPlaying && (
-                  <button
-                    type="button"
-                    onClick={toggleVideoPlay}
-                    aria-label="Play video"
-                    className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-[#39FF14] text-[#0A1128] flex items-center justify-center shadow-[0_0_40px_rgba(57,255,20,0.8)] hover:scale-110 active:scale-95 transition-all cursor-pointer z-20"
-                  >
-                    <Play className="w-8 h-8 fill-[#0A1128] ml-1" />
-                  </button>
-                )}
-
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/95 via-black/70 to-transparent flex flex-col gap-2 z-20 opacity-95 group-hover:opacity-100 transition-opacity">
-                  <div
-                    onClick={handleVideoSeek}
-                    className="relative w-full h-2 bg-white/20 hover:h-2.5 rounded-full cursor-pointer transition-all overflow-hidden"
-                  >
-                    <div
-                      className="h-full bg-gradient-to-r from-[#2B2BFF] to-[#39FF14] rounded-full shadow-[0_0_10px_#39FF14]"
-                      style={{ width: `${videoProgress}%` }}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-mono text-white pt-1">
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={toggleVideoPlay}
-                        aria-label={videoPlaying ? 'Pause video' : 'Play video'}
-                        className="p-1 hover:text-[#39FF14] transition-colors"
-                      >
-                        {videoPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={toggleVideoMute}
-                        aria-label={videoMuted ? 'Unmute video' : 'Mute video'}
-                        className="p-1 hover:text-[#39FF14] transition-colors"
-                      >
-                        {videoMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                      </button>
-
-                      <span className="text-[11px] text-slate-300">
-                        {formatTime(videoCurrentTime)} / {formatTime(videoDuration)}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={handleFullscreen}
-                        aria-label="Toggle fullscreen"
-                        className="p-1 hover:text-[#39FF14] transition-colors"
-                      >
-                        <Maximize className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              /* Built-in Voice-Synchronized 6-Step Walkthrough */
-              <div className="space-y-5">
-                {/* Step Progress Indicators & Controls Header */}
-                <div className="space-y-3">
+            <div className="space-y-5">
+              {/* Step Progress Indicators & Controls Header */}
+              <div className="space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <span className="px-3 py-1 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/40 font-mono font-black text-xs text-[#39FF14]">
@@ -1169,7 +948,6 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
                   </div>
                 </div>
               </div>
-            )}
           </div>
 
           {/* Bottom Persistent Status Bar with Subtly Pulsing Status Indicators */}
