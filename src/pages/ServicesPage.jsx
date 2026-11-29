@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 
 export function ServicesPage() {
   return (
-    <div className="min-h-screen bg-[#F4F7FF] text-[#0A1128] flex flex-col font-sans selection:bg-[#39FF14] selection:text-[#0A1128]">
+    <div className="min-h-screen bg-[#F4F7FF] dark:bg-[#070B19] text-[#0A1128] dark:text-white flex flex-col font-sans selection:bg-[#39FF14] selection:text-[#0A1128] transition-colors duration-300">
       <Navbar />
 
       <main className="flex-1">
@@ -29,7 +29,7 @@ export function ServicesPage() {
             </p>
           </div>
 
-          {/* Organic Wave Transition into light background */}
+          {/* Organic Wave Transition into light / dark background */}
           <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none">
             <svg
               className="hero-wave"
@@ -41,6 +41,7 @@ export function ServicesPage() {
               <path
                 d="M0,20L60,25C120,30,240,40,360,45C480,50,600,50,720,40C840,30,960,10,1080,10C1200,10,1320,30,1380,40L1440,50L1440,60L1380,60C1320,60,1200,60,1080,60C960,60,840,60,720,60C600,60,480,60,360,60C240,60,120,60,60,60L0,60Z"
                 fill="#F4F7FF"
+                className="fill-[#F4F7FF] dark:fill-[#070B19] transition-colors duration-300"
               ></path>
             </svg>
           </div>

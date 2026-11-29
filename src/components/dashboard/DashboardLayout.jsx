@@ -40,7 +40,7 @@ export function DashboardLayout({ title, subtitle, children, actions }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F4F7FF] flex flex-col font-sans text-[#0A1128] selection:bg-[#39FF14] selection:text-[#0A1128]">
+    <div className="min-h-screen bg-[#F4F7FF] dark:bg-[#070B19] flex flex-col font-sans text-[#0A1128] dark:text-white selection:bg-[#39FF14] selection:text-[#0A1128] transition-colors duration-300">
       {/* Skip to Main Content Link for Keyboard & Screen Reader Accessibility */}
       <a
         href="#main-dashboard-content"
@@ -65,14 +65,14 @@ export function DashboardLayout({ title, subtitle, children, actions }) {
           }`}
         >
           {/* Dashboard Header */}
-          <header className="bg-white/90 backdrop-blur-xl border-b border-slate-200/90 px-4 sm:px-8 py-3.5 shadow-xs sticky top-16 z-30">
+          <header className="bg-white/90 dark:bg-[#0A1128]/90 backdrop-blur-xl border-b border-slate-200/90 dark:border-white/10 px-4 sm:px-8 py-3.5 shadow-xs sticky top-16 z-30 transition-colors duration-300">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 {/* Mobile Hamburger Button */}
                 <button
                   type="button"
                   onClick={() => setMobileSidebarOpen(true)}
-                  className="lg:hidden p-2 rounded-xl text-slate-500 hover:text-[#2B2BFF] hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="lg:hidden p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-[#2B2BFF] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                   aria-label="Open mobile navigation"
                 >
                   <Menu className="w-5 h-5" />
@@ -82,7 +82,7 @@ export function DashboardLayout({ title, subtitle, children, actions }) {
                 <button
                   type="button"
                   onClick={handleToggleCollapse}
-                  className="hidden lg:flex items-center justify-center p-2 rounded-xl text-slate-500 hover:text-[#2B2BFF] hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="hidden lg:flex items-center justify-center p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-[#2B2BFF] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                   title={collapsed ? 'Expand sidebar (Ctrl+B)' : 'Collapse sidebar (Ctrl+B)'}
                   aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                 >
@@ -91,21 +91,21 @@ export function DashboardLayout({ title, subtitle, children, actions }) {
 
                 <div>
                   {/* Accessible Breadcrumbs */}
-                  <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-slate-500 mb-0.5">
-                    <Link to="/" className="hover:text-[#2B2BFF] transition-colors focus-visible:outline-none focus-visible:underline font-mono">
+                  <nav aria-label="Breadcrumbs" className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-0.5">
+                    <Link to="/" className="hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors focus-visible:outline-none focus-visible:underline font-mono">
                       Home
                     </Link>
                     <ChevronRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                    <span className="capitalize font-mono font-medium text-slate-600">
+                    <span className="capitalize font-mono font-medium text-slate-600 dark:text-slate-300">
                       {currentUser?.role === 'admin' ? 'Admin Bureau' : (currentUser?.role === 'hr' ? 'Enterprise' : 'Candidate')}
                     </span>
                     <ChevronRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-                    <span className="text-[#2B2BFF] font-mono font-bold truncate" aria-current="page">
+                    <span className="text-[#2B2BFF] dark:text-[#39FF14] font-mono font-bold truncate" aria-current="page">
                       {title}
                     </span>
                   </nav>
-                  <h1 className="text-xl sm:text-2xl font-heading font-black text-[#0A1128] tracking-tight">{title}</h1>
-                  {subtitle && <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{subtitle}</p>}
+                  <h1 className="text-xl sm:text-2xl font-heading font-black text-[#0A1128] dark:text-white tracking-tight">{title}</h1>
+                  {subtitle && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">{subtitle}</p>}
                 </div>
               </div>
 

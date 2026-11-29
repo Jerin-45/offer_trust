@@ -128,21 +128,21 @@ export function AdminDashboard() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/admin-reports"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#CCFF00] hover:bg-[#D4FF00] text-[#0A0B0E] font-black rounded-full text-xs shadow-[0_0_20px_rgba(204,255,0,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#2B2BFF] hover:bg-[#1A1AFF] dark:bg-[#39FF14] dark:hover:bg-[#32E612] text-white dark:text-[#0A1128] font-heading font-black rounded-full text-xs shadow-[0_0_20px_rgba(43,43,255,0.35)] dark:shadow-[0_0_20px_rgba(57,255,20,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <ShieldAlert className="w-4 h-4 stroke-[2.5]" />
             <span>Report Triage & Investigation</span>
           </Link>
           <Link
             to="/system-architecture"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#CCFF00]/15 hover:bg-[#CCFF00]/25 text-[#CCFF00] border border-[#CCFF00]/30 rounded-full text-xs font-bold backdrop-blur-md transition-all hover:scale-105"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-50 hover:bg-blue-100 text-[#2B2BFF] dark:bg-[#39FF14]/15 dark:hover:bg-[#39FF14]/25 dark:text-[#39FF14] border border-blue-200 dark:border-[#39FF14]/30 rounded-full text-xs font-bold backdrop-blur-md transition-all hover:scale-105"
           >
-            <Cpu className="w-3.5 h-3.5 text-[#CCFF00]" />
+            <Cpu className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14]" />
             <span>20 Concepts Architecture</span>
           </Link>
           <Link
             to="/company-verification"
-            className="inline-flex items-center gap-2 px-5 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-full text-xs border border-white/15 transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-[#0A1128] dark:text-white font-bold rounded-full text-xs border border-slate-200 dark:border-white/15 transition-all hover:scale-105"
           >
             <Building2 className="w-4 h-4" />
             <span>Onboard Enterprise</span>

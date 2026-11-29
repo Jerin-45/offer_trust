@@ -12,34 +12,34 @@ import { ShieldCheck, AlertTriangle, AlertCircle, Copy, HelpCircle, CheckCircle,
 export function StatusBadge({ status, size = 'md' }) {
   const s = status?.toLowerCase() || '';
 
-  let badgeStyle = 'bg-slate-100 text-slate-700 border-slate-200';
-  let dotColor = 'bg-slate-400';
+  let badgeStyle = 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/15';
+  let dotColor = 'bg-slate-400 dark:bg-slate-500';
   let Icon = HelpCircle;
 
   if (s.includes('verified') && !s.includes('unable') && !s.includes('unverified')) {
     // Verified: Neon Green / Emerald
-    badgeStyle = 'bg-[#39FF14]/20 text-[#15803D] border-[#39FF14]/50 shadow-[0_0_12px_rgba(57,255,20,0.3)]';
-    dotColor = 'bg-[#15803D]';
+    badgeStyle = 'bg-[#39FF14]/20 dark:bg-[#39FF14]/25 text-[#15803D] dark:text-[#39FF14] border-[#39FF14]/50 dark:border-[#39FF14]/60 shadow-[0_0_12px_rgba(57,255,20,0.3)]';
+    dotColor = 'bg-[#15803D] dark:bg-[#39FF14]';
     Icon = ShieldCheck;
   } else if (s.includes('suspicious') || s.includes('rejected') || s.includes('fake') || s.includes('fraud')) {
     // Suspicious: Red
-    badgeStyle = 'bg-red-50 text-red-600 border-red-200 shadow-xs';
+    badgeStyle = 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50 shadow-xs';
     dotColor = 'bg-red-500';
     Icon = AlertCircle;
   } else if (s.includes('duplicate')) {
     // Duplicate: Royal Blue
-    badgeStyle = 'bg-blue-50 text-[#2B2BFF] border-blue-200 shadow-xs';
-    dotColor = 'bg-[#2B2BFF]';
+    badgeStyle = 'bg-blue-50 dark:bg-blue-950/40 text-[#2B2BFF] dark:text-blue-300 border-blue-200 dark:border-blue-800/50 shadow-xs';
+    dotColor = 'bg-[#2B2BFF] dark:bg-blue-400';
     Icon = Copy;
   } else if (s.includes('review') || s.includes('manual') || s.includes('appeal')) {
     // Manual Review: Orange
-    badgeStyle = 'bg-amber-50 text-amber-700 border-amber-200 shadow-xs';
+    badgeStyle = 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-900/50 shadow-xs';
     dotColor = 'bg-amber-500';
     Icon = AlertTriangle;
   } else if (s.includes('pending')) {
     // Pending: Slate Light
-    badgeStyle = 'bg-slate-100 text-slate-700 border-slate-200 shadow-xs';
-    dotColor = 'bg-slate-400';
+    badgeStyle = 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/15 shadow-xs';
+    dotColor = 'bg-slate-400 dark:bg-slate-500';
     Icon = Clock;
   }
 
@@ -58,8 +58,8 @@ export function StatusBadge({ status, size = 'md' }) {
 
 export function CompanyBadge() {
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#39FF14]/20 text-[#15803D] border border-[#39FF14]/50 shadow-[0_0_10px_rgba(57,255,20,0.25)]">
-      <CheckCircle className="w-3.5 h-3.5 text-[#15803D]" />
+    <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#39FF14]/20 dark:bg-[#39FF14]/25 text-[#15803D] dark:text-[#39FF14] border border-[#39FF14]/50 dark:border-[#39FF14]/60 shadow-[0_0_10px_rgba(57,255,20,0.25)]">
+      <CheckCircle className="w-3.5 h-3.5 text-[#15803D] dark:text-[#39FF14]" />
       <span>Verified Enterprise</span>
     </span>
   );

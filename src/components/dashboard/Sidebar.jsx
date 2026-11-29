@@ -95,14 +95,14 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
       <aside
         id="dashboard-sidebar"
         aria-label="Sidebar Navigation"
-        className={`fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] bg-white/95 backdrop-blur-2xl border-r border-slate-200/90 shadow-sm transition-all duration-300 ease-in-out shrink-0 overflow-y-auto flex flex-col justify-between ${
+        className={`fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] bg-white/95 dark:bg-[#0A1128]/95 backdrop-blur-2xl border-r border-slate-200/90 dark:border-white/10 shadow-sm transition-all duration-300 ease-in-out shrink-0 overflow-y-auto flex flex-col justify-between ${
           mobileOpen ? 'translate-x-0 w-64' : '-translate-x-full lg:translate-x-0'
         } ${collapsed ? 'lg:w-20' : 'lg:w-64'}`}
       >
         <div className="p-3 sm:p-4 space-y-4">
           {/* Header Controls: Collapse Toggle on Desktop, Close Button on Mobile */}
           <div className="flex items-center justify-between gap-2 px-1">
-            <span className={`text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 transition-opacity ${collapsed ? 'hidden' : 'block'}`}>
+            <span className={`text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 transition-opacity ${collapsed ? 'hidden' : 'block'}`}>
               Navigation
             </span>
 
@@ -110,14 +110,14 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="hidden lg:flex items-center justify-center p-1.5 rounded-xl text-slate-500 hover:text-[#2B2BFF] hover:bg-slate-100 transition-colors ml-auto cursor-pointer"
+              className="hidden lg:flex items-center justify-center p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100 dark:hover:bg-white/10 transition-colors ml-auto cursor-pointer"
               title={collapsed ? 'Expand Sidebar (Show full labels)' : 'Collapse Sidebar (More screen space)'}
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               {collapsed ? (
-                <PanelLeftOpen className="w-4 h-4 text-[#2B2BFF]" />
+                <PanelLeftOpen className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
               ) : (
-                <PanelLeftClose className="w-4 h-4 text-slate-500 hover:text-[#2B2BFF]" />
+                <PanelLeftClose className="w-4 h-4 text-slate-500 dark:text-slate-400 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]" />
               )}
             </button>
 
@@ -125,7 +125,7 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
             <button
               type="button"
               onClick={onClose}
-              className="lg:hidden p-1.5 rounded-xl text-slate-500 hover:text-[#2B2BFF] hover:bg-slate-100 transition-colors ml-auto cursor-pointer"
+              className="lg:hidden p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100 dark:hover:bg-white/10 transition-colors ml-auto cursor-pointer"
               aria-label="Close sidebar"
             >
               <X className="w-5 h-5" />
@@ -133,21 +133,21 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
           </div>
 
           {/* Profile Card */}
-          <div className={`bg-slate-50 border border-slate-200/90 rounded-2xl p-2.5 shadow-xs transition-all ${collapsed ? 'text-center' : ''}`}>
+          <div className={`bg-slate-50 dark:bg-white/5 border border-slate-200/90 dark:border-white/10 rounded-2xl p-2.5 shadow-xs transition-all ${collapsed ? 'text-center' : ''}`}>
             <div className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
               <div className="relative flex-shrink-0">
                 <img
                   src={currentUser?.avatar}
                   alt={currentUser?.name || 'User Avatar'}
-                  className="w-9 h-9 rounded-full object-cover ring-2 ring-[#2B2BFF]/30"
+                  className="w-9 h-9 rounded-full object-cover ring-2 ring-[#2B2BFF]/30 dark:ring-[#39FF14]/30"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#39FF14] border-2 border-white shadow-xs"></span>
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#39FF14] border-2 border-white dark:border-[#0A1128] shadow-xs"></span>
               </div>
 
               {!collapsed && (
                 <div className="overflow-hidden flex-1 min-w-0">
-                  <h4 className="text-xs font-heading font-bold text-[#0A1128] truncate">{getWorkspaceTitle()}</h4>
-                  <p className="text-[11px] text-slate-500 truncate font-medium">
+                  <h4 className="text-xs font-heading font-bold text-[#0A1128] dark:text-white truncate">{getWorkspaceTitle()}</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate font-medium">
                     {currentUser?.name || 'Verified User'}
                   </p>
                   <div className="mt-1">
@@ -176,11 +176,11 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
                   } rounded-full text-xs transition-all duration-200 cursor-pointer ${
                     active
                       ? 'bg-[#2B2BFF] text-white font-mono font-bold shadow-[0_4px_15px_rgba(43,43,255,0.35)]'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-[#2B2BFF] font-medium'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] font-medium'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon className={`w-4 h-4 flex-shrink-0 transition-transform group-hover:scale-110 ${active ? 'text-[#39FF14]' : 'text-slate-400 group-hover:text-[#2B2BFF]'}`} />
+                    <Icon className={`w-4 h-4 flex-shrink-0 transition-transform group-hover:scale-110 ${active ? 'text-[#39FF14]' : 'text-slate-400 dark:text-slate-400 group-hover:text-[#2B2BFF] dark:group-hover:text-[#39FF14]'}`} />
                     {!collapsed && <span className="truncate">{item.label}</span>}
                   </div>
                   {!collapsed && active && (
@@ -195,17 +195,17 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
         {/* Bottom Assurance Banner */}
         {!collapsed && (
           <div className="p-4 pt-0">
-            <div className="bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 text-xs space-y-1.5 shadow-xs">
-              <div className="flex items-center gap-2 text-[#2B2BFF] font-heading font-bold text-[11px]">
+            <div className="bg-slate-50 dark:bg-white/5 border border-slate-200/90 dark:border-white/10 rounded-2xl p-3.5 text-xs space-y-1.5 shadow-xs">
+              <div className="flex items-center gap-2 text-[#2B2BFF] dark:text-[#39FF14] font-heading font-bold text-[11px]">
                 <ShieldCheck className="w-4 h-4 text-[#39FF14]" />
                 <span>Cryptographic Trust</span>
               </div>
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 Every offer is hashed with SHA-256 for instant tamper & duplicate detection.
               </p>
               <Link
                 to="/system-architecture"
-                className="inline-flex items-center gap-1 text-[11px] text-[#2B2BFF] hover:underline font-mono font-bold pt-0.5"
+                className="inline-flex items-center gap-1 text-[11px] text-[#2B2BFF] dark:text-[#39FF14] hover:underline font-mono font-bold pt-0.5"
               >
                 <span>Architecture Telemetry</span>
                 <ChevronRight className="w-3 h-3 text-[#39FF14]" />

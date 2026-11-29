@@ -57,14 +57,14 @@ export function CountersSection() {
       label: 'Verified Enterprises',
       detail: 'Validated via Ministry of Corporate Affairs',
       icon: Building2,
-      color: 'text-[#0A1128]'
+      color: 'text-[#0A1128] dark:text-white'
     },
     {
       customDisplay: '₹ 14.8 Cr+',
       label: 'Deposit Scams Blocked',
       detail: 'Candidate recruitment savings protected',
       icon: AlertTriangle,
-      color: 'text-[#15803D]'
+      color: 'text-[#15803D] dark:text-[#39FF14]'
     },
     {
       value: blacklistedCount,
@@ -72,14 +72,14 @@ export function CountersSection() {
       label: 'Blacklisted Entities',
       detail: 'Evidence dossiers logged & verified',
       icon: ShieldAlert,
-      color: 'text-[#DC2626]'
+      color: 'text-[#DC2626] dark:text-[#FF453A]'
     }
   ];
 
   return (
-    <section className="py-12 bg-white border-b border-slate-200/80 shadow-xs relative z-20">
+    <section className="py-12 bg-white dark:bg-[#0A1128] border-b border-slate-200/80 dark:border-white/10 shadow-xs relative z-20 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-white/10">
           {stats.map((stat, idx) => {
             const Icon = stat.icon;
             return (
@@ -91,7 +91,7 @@ export function CountersSection() {
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className={`text-center space-y-1.5 ${idx !== 0 ? 'pt-4 md:pt-0' : ''}`}
               >
-                <div className="w-8 h-8 rounded-full bg-blue-50 text-[#2B2BFF] flex items-center justify-center mx-auto mb-2">
+                <div className="w-8 h-8 rounded-full bg-blue-50 dark:bg-white/10 text-[#2B2BFF] dark:text-[#39FF14] flex items-center justify-center mx-auto mb-2">
                   <Icon className="w-4 h-4" />
                 </div>
 
@@ -103,10 +103,10 @@ export function CountersSection() {
                   )}
                 </div>
 
-                <p className="text-xs uppercase font-mono font-bold text-[#0A1128] tracking-wider">
+                <p className="text-xs uppercase font-mono font-bold text-[#0A1128] dark:text-white tracking-wider">
                   {stat.label}
                 </p>
-                <p className="text-[11px] text-slate-500 font-normal">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">
                   {stat.detail}
                 </p>
               </motion.div>

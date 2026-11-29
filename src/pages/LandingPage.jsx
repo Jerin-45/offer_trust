@@ -10,7 +10,7 @@ import { TestimonialsSection } from '../components/landing/TestimonialsSection';
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#F4F7FF] text-[#0A1128] flex flex-col font-sans selection:bg-[#39FF14] selection:text-[#0A1128]">
+    <div className="min-h-screen bg-[#F4F7FF] dark:bg-[#070B19] text-[#0A1128] dark:text-white flex flex-col font-sans selection:bg-[#39FF14] selection:text-[#0A1128] transition-colors duration-300">
       {/* Modern White Rounded Sticky Navbar */}
       <Navbar />
 

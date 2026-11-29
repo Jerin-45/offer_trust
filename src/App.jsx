@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { DatabaseProvider } from './context/DatabaseContext';
 import { NotificationProvider } from './context/NotificationContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 // Pages
 import { LandingPage } from './pages/LandingPage';
@@ -29,12 +30,13 @@ import { SmoothScroll } from './components/common/SmoothScroll';
 
 export default function App() {
   return (
-    <AuthProvider>
-      <DatabaseProvider>
-        <NotificationProvider>
-          <SmoothScroll>
-            <BrowserRouter>
-              <Routes>
+    <ThemeProvider>
+      <AuthProvider>
+        <DatabaseProvider>
+          <NotificationProvider>
+            <SmoothScroll>
+              <BrowserRouter>
+                <Routes>
               {/* 1. Landing Page */}
               <Route path="/" element={<LandingPage />} />
 
@@ -105,5 +107,6 @@ export default function App() {
       </NotificationProvider>
     </DatabaseProvider>
   </AuthProvider>
+</ThemeProvider>
   );
 }

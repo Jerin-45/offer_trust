@@ -102,23 +102,23 @@ export function CandidateDashboard() {
         <div className="flex items-center gap-2">
           <Link
             to="/my-reports"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/15 rounded-full text-xs font-bold transition-all hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-[#0A1128] dark:text-white border border-slate-200 dark:border-white/15 rounded-full text-xs font-bold transition-all hover:scale-105 cursor-pointer"
           >
-            <FileText className="w-4 h-4 text-[#CCFF00]" />
+            <FileText className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
             <span>My Reports</span>
           </Link>
           <Link
             to="/upload-offer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#CCFF00] hover:bg-[#D4FF00] text-[#0A0B0E] rounded-full text-xs font-black shadow-[0_0_20px_rgba(204,255,0,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2B2BFF] hover:bg-[#1A1AFF] dark:bg-[#39FF14] dark:hover:bg-[#32E612] text-white dark:text-[#0A1128] rounded-full text-xs font-heading font-black shadow-[0_0_20px_rgba(43,43,255,0.35)] dark:shadow-[0_0_20px_rgba(57,255,20,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
           >
             <UploadCloud className="w-4 h-4 stroke-[2.5]" />
             <span>Upload New Offer</span>
           </Link>
           <Link
             to="/fraud-reporting"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#FF3B30]/15 hover:bg-[#FF3B30]/25 text-[#FF453A] border border-[#FF3B30]/30 rounded-full text-xs font-bold transition-all hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-red-50 dark:bg-[#FF3B30]/15 hover:bg-red-100 dark:hover:bg-[#FF3B30]/25 text-red-600 dark:text-[#FF453A] border border-red-200 dark:border-[#FF3B30]/30 rounded-full text-xs font-bold transition-all hover:scale-105 cursor-pointer"
           >
-            <AlertTriangle className="w-4 h-4 text-[#FF453A]" />
+            <AlertTriangle className="w-4 h-4 text-red-600 dark:text-[#FF453A]" />
             <span>Report Scam</span>
           </Link>
         </div>

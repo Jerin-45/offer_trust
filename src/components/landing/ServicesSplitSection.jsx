@@ -26,11 +26,11 @@ export function ServicesSplitSection() {
   ];
 
   return (
-    <section className="py-20 bg-white relative overflow-hidden border-y border-slate-200/80">
+    <section className="py-20 bg-white dark:bg-[#070B19] relative overflow-hidden border-y border-slate-200/80 dark:border-white/10 transition-colors duration-300">
       {/* Decorative background shapes */}
-      <div className="absolute -top-12 -left-12 w-80 h-80 rounded-full bg-blue-100/50 blur-3xl pointer-events-none"></div>
+      <div className="absolute -top-12 -left-12 w-80 h-80 rounded-full bg-blue-100/50 dark:bg-blue-900/20 blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-[#39FF14]/10 blur-3xl pointer-events-none"></div>
-      <div className="absolute top-1/2 left-6 w-24 h-24 rounded-full border border-dashed border-blue-200 pointer-events-none"></div>
+      <div className="absolute top-1/2 left-6 w-24 h-24 rounded-full border border-dashed border-blue-200 dark:border-white/10 pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -42,16 +42,16 @@ export function ServicesSplitSection() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-6 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#2B2BFF] text-xs font-mono font-bold border border-blue-100">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/40 text-[#2B2BFF] dark:text-[#39FF14] text-xs font-mono font-bold border border-blue-100 dark:border-white/10">
               <Sparkles className="w-3.5 h-3.5 text-[#39FF14]" />
               <span>TRANSPARENT RECRUITMENT ECOSYSTEM</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0A1128] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0A1128] dark:text-white tracking-tight leading-tight">
               Enterprise Offer Governance Without The Guesswork
             </h2>
 
-            <p className="text-base text-slate-600 leading-relaxed font-normal">
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
               Recruitment scams cost candidates millions in deposits and damage employer reputations worldwide. OfferTrust combines cryptographic certainty with zero-knowledge salary confidentiality to bring security to modern recruitment.
             </p>
 
@@ -59,10 +59,10 @@ export function ServicesSplitSection() {
             <div className="space-y-3.5 pt-2">
               {checklistItems.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#39FF14]/20 flex items-center justify-center flex-shrink-0 mt-0.5 border border-[#39FF14]/50 text-[#15803D]">
+                  <div className="w-5 h-5 rounded-full bg-[#39FF14]/20 flex items-center justify-center flex-shrink-0 mt-0.5 border border-[#39FF14]/50 text-[#15803D] dark:text-[#39FF14]">
                     <CheckCircle2 className="w-3.5 h-3.5 stroke-[2.8]" />
                   </div>
-                  <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+                  <span className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug">
                     {item}
                   </span>
                 </div>
@@ -82,9 +82,9 @@ export function ServicesSplitSection() {
               <button
                 type="button"
                 onClick={() => setIsPlayingDemo(true)}
-                className="inline-flex items-center gap-2 px-5 py-3 bg-slate-100 hover:bg-slate-200 text-[#0A1128] rounded-full text-xs font-heading font-bold transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-[#0A1128] dark:text-white rounded-full text-xs font-heading font-bold transition-all cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 text-[#2B2BFF] fill-[#2B2BFF]" />
+                <Play className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14] fill-current" />
                 <span>Watch Product Tour</span>
               </button>
             </div>

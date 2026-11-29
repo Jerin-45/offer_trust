@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -22,11 +23,13 @@ import {
   ArrowRight,
   ExternalLink,
   CheckCircle2,
-  PhoneCall
+  Moon,
+  Sun
 } from 'lucide-react';
 
 export function Navbar() {
   const { currentUser, logout, loginAs } = useAuth();
+  const { theme, isNightMode, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -70,7 +73,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full transition-all duration-300 py-2 sm:py-3 px-3 sm:px-6">
       {/* Top Evaluation Persona Switcher */}
-      <div className="max-w-7xl mx-auto mb-1.5 hidden md:flex items-center justify-between px-4 py-1 rounded-full bg-[#0A1128] text-white text-[11px] font-mono border border-royal-500/20 shadow-xs">
+      <div className="max-w-7xl mx-auto mb-1.5 hidden md:flex items-center justify-between px-4 py-1 rounded-full bg-[#0A1128] dark:bg-[#050814] text-white text-[11px] font-mono border border-royal-500/20 dark:border-white/10 shadow-xs">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#39FF14] opacity-75"></span>
@@ -83,7 +86,7 @@ export function Navbar() {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => { loginAs('candidate'); navigate('/candidate-dashboard'); }}
-            className={`px-3 py-0.5 rounded-full text-[10px] font-bold transition-all ${
+            className={`px-3 py-0.5 rounded-full text-[10px] font-bold transition-all cursor-pointer ${
               currentUser?.role === 'candidate'
                 ? 'bg-[#39FF14] text-[#0A1128] shadow-[0_0_12px_rgba(57,255,20,0.5)]'
                 : 'bg-white/10 text-white/80 hover:text-white hover:bg-white/20'
@@ -93,7 +96,7 @@ export function Navbar() {
           </button>
           <button
             onClick={() => { loginAs('hr'); navigate('/hr-dashboard'); }}
-            className={`px-3 py-0.5 rounded-full text-[10px] font-bold transition-all ${
+            className={`px-3 py-0.5 rounded-full text-[10px] font-bold transition-all cursor-pointer ${
               currentUser?.role === 'hr'
                 ? 'bg-[#39FF14] text-[#0A1128] shadow-[0_0_12px_rgba(57,255,20,0.5)]'
                 : 'bg-white/10 text-white/80 hover:text-white hover:bg-white/20'
@@ -103,7 +106,7 @@ export function Navbar() {
           </button>
           <button
             onClick={() => { loginAs('admin'); navigate('/admin-dashboard'); }}
-            className={`px-3 py-0.5 rounded-full text-[10px] font-bold transition-all ${
+            className={`px-3 py-0.5 rounded-full text-[10px] font-bold transition-all cursor-pointer ${
               currentUser?.role === 'admin'
                 ? 'bg-[#39FF14] text-[#0A1128] shadow-[0_0_12px_rgba(57,255,20,0.5)]'
                 : 'bg-white/10 text-white/80 hover:text-white hover:bg-white/20'
@@ -114,12 +117,12 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main White Rounded Sticky Bar */}
+      {/* Main White / Dark Rounded Sticky Bar */}
       <div
-        className={`max-w-7xl mx-auto rounded-full bg-white/95 backdrop-blur-xl border transition-all duration-300 px-4 sm:px-6 flex items-center justify-between ${
+        className={`max-w-7xl mx-auto rounded-full bg-white/95 dark:bg-[#0A1128]/95 backdrop-blur-xl border transition-all duration-300 px-4 sm:px-6 flex items-center justify-between ${
           isScrolled
-            ? 'py-2.5 shadow-[0_12px_35px_rgba(10,17,40,0.12)] border-[#2B2BFF]/20'
-            : 'py-3.5 shadow-[0_6px_25px_rgba(10,17,40,0.06)] border-slate-200/90'
+            ? 'py-2.5 shadow-[0_12px_35px_rgba(10,17,40,0.12)] dark:shadow-[0_12px_35px_rgba(0,0,0,0.6)] border-[#2B2BFF]/25 dark:border-white/15'
+            : 'py-3.5 shadow-[0_6px_25px_rgba(10,17,40,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)] border-slate-200/90 dark:border-white/10'
         }`}
       >
         {/* Brand Logo on the Left */}
@@ -129,14 +132,14 @@ export function Navbar() {
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="text-xl font-heading font-black tracking-tight text-[#0A1128]">
-                Offer<span className="text-[#2B2BFF]">Trust</span>
+              <span className="text-xl font-heading font-black tracking-tight text-[#0A1128] dark:text-white">
+                Offer<span className="text-[#2B2BFF] dark:text-[#39FF14]">Trust</span>
               </span>
-              <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-[#39FF14]/20 text-[#15803D] border border-[#39FF14]/50 px-2 py-0.2 rounded-full">
+              <span className="text-[9px] font-mono font-bold uppercase tracking-wider bg-[#39FF14]/20 text-[#15803D] dark:text-[#39FF14] border border-[#39FF14]/50 px-2 py-0.2 rounded-full">
                 SaaS
               </span>
             </div>
-            <p className="text-[10px] font-medium text-slate-500 leading-none hidden sm:block">Recruitment Offer Verification</p>
+            <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-none hidden sm:block">Recruitment Offer Verification</p>
           </div>
         </Link>
 
@@ -146,8 +149,8 @@ export function Navbar() {
             to="/"
             className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
               isActive('/')
-                ? 'text-[#2B2BFF] bg-[#2B2BFF]/10 shadow-xs'
-                : 'text-slate-600 hover:text-[#2B2BFF] hover:bg-slate-100/70'
+                ? 'text-[#2B2BFF] dark:text-[#39FF14] bg-[#2B2BFF]/10 dark:bg-[#39FF14]/15 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100/70 dark:hover:bg-white/10'
             }`}
           >
             Home
@@ -157,8 +160,8 @@ export function Navbar() {
             to="/about"
             className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
               isActive('/about')
-                ? 'text-[#2B2BFF] bg-[#2B2BFF]/10 shadow-xs'
-                : 'text-slate-600 hover:text-[#2B2BFF] hover:bg-slate-100/70'
+                ? 'text-[#2B2BFF] dark:text-[#39FF14] bg-[#2B2BFF]/10 dark:bg-[#39FF14]/15 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100/70 dark:hover:bg-white/10'
             }`}
           >
             About
@@ -166,14 +169,14 @@ export function Navbar() {
 
           <button
             onClick={() => scrollToSection('#services')}
-            className="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-slate-600 hover:text-[#2B2BFF] hover:bg-slate-100/70 transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100/70 dark:hover:bg-white/10 transition-all cursor-pointer"
           >
             Services
           </button>
 
           <button
             onClick={() => scrollToSection('#pricing')}
-            className="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-slate-600 hover:text-[#2B2BFF] hover:bg-slate-100/70 transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-slate-600 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100/70 dark:hover:bg-white/10 transition-all cursor-pointer"
           >
             Prices
           </button>
@@ -185,21 +188,21 @@ export function Navbar() {
               onMouseEnter={() => setPagesMenuOpen(true)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold flex items-center gap-1 transition-all cursor-pointer ${
                 pagesMenuOpen
-                  ? 'text-[#2B2BFF] bg-[#2B2BFF]/10'
-                  : 'text-slate-600 hover:text-[#2B2BFF] hover:bg-slate-100/70'
+                  ? 'text-[#2B2BFF] dark:text-[#39FF14] bg-[#2B2BFF]/10 dark:bg-[#39FF14]/15'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100/70 dark:hover:bg-white/10'
               }`}
             >
               <span>Pages</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${pagesMenuOpen ? 'rotate-180 text-[#2B2BFF]' : 'text-slate-400'}`} />
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${pagesMenuOpen ? 'rotate-180 text-[#2B2BFF] dark:text-[#39FF14]' : 'text-slate-400'}`} />
             </button>
 
             {pagesMenuOpen && (
               <div
                 onMouseLeave={() => setPagesMenuOpen(false)}
-                className="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-[0_15px_40px_rgba(10,17,40,0.15)] border border-slate-200/90 py-2.5 z-50 animate-in fade-in zoom-in-95 duration-150"
+                className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-[#0A1128] rounded-2xl shadow-[0_15px_40px_rgba(10,17,40,0.15)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.8)] border border-slate-200/90 dark:border-white/15 py-2.5 z-50 animate-in fade-in zoom-in-95 duration-150"
               >
-                <div className="px-3 pb-2 border-b border-slate-100">
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                <div className="px-3 pb-2 border-b border-slate-100 dark:border-white/10">
+                  <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                     Ecosystem Features
                   </span>
                 </div>
@@ -208,39 +211,39 @@ export function Navbar() {
                   <Link
                     to="/candidate-dashboard"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
-                    <User className="w-3.5 h-3.5 text-[#2B2BFF]" />
+                    <User className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14]" />
                     <span>Candidate Dashboard</span>
                   </Link>
                   <Link
                     to="/hr-dashboard"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
-                    <Building2 className="w-3.5 h-3.5 text-[#2B2BFF]" />
+                    <Building2 className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14]" />
                     <span>HR & Enterprise Portal</span>
                   </Link>
                   <Link
                     to="/admin-reports"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
-                    <ShieldAlert className="w-3.5 h-3.5 text-[#2B2BFF]" />
+                    <ShieldAlert className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14]" />
                     <span>Admin Fraud Triage</span>
                   </Link>
                   <Link
                     to="/verify-offer"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
-                    <FileSearch className="w-3.5 h-3.5 text-[#2B2BFF]" />
+                    <FileSearch className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14]" />
                     <span>Instant Offer Verifier</span>
                   </Link>
                   <Link
                     to="/fraud-reporting"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
                     <AlertTriangle className="w-3.5 h-3.5 text-[#FF9500]" />
                     <span>Report Fraud & Scams</span>
@@ -248,7 +251,7 @@ export function Navbar() {
                   <Link
                     to="/blacklist-directory"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-[#39FF14]" />
                     <span>Blacklist Directory</span>
@@ -256,9 +259,9 @@ export function Navbar() {
                   <Link
                     to="/system-architecture"
                     onClick={() => setPagesMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] transition-colors"
+                    className="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] transition-colors"
                   >
-                    <Cpu className="w-3.5 h-3.5 text-[#2B2BFF]" />
+                    <Cpu className="w-3.5 h-3.5 text-[#2B2BFF] dark:text-[#39FF14]" />
                     <span>20 Architecture Concepts</span>
                   </Link>
                 </div>
@@ -270,72 +273,87 @@ export function Navbar() {
             to="/how-it-works"
             className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
               isActive('/how-it-works')
-                ? 'text-[#2B2BFF] bg-[#2B2BFF]/10 shadow-xs'
-                : 'text-slate-600 hover:text-[#2B2BFF] hover:bg-slate-100/70'
+                ? 'text-[#2B2BFF] dark:text-[#39FF14] bg-[#2B2BFF]/10 dark:bg-[#39FF14]/15 shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] hover:bg-slate-100/70 dark:hover:bg-white/10'
             }`}
           >
             Contact
           </Link>
         </nav>
 
-        {/* Right Action: Green "Get a Demo" CTA + User Profile */}
-        <div className="flex items-center gap-3">
+        {/* Right Action: Night Mode Toggle + Green CTA + User Profile */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Night Mode Toggle Button */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isNightMode ? 'Switch to Light Mode' : 'Switch to Night Mode'}
+            title={isNightMode ? 'Switch to Light Mode' : 'Switch to Night Mode'}
+            className="p-2 sm:p-2.5 rounded-full border transition-all cursor-pointer shadow-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 dark:bg-white/10 dark:hover:bg-white/20 dark:text-[#39FF14] dark:border-white/15 dark:shadow-[0_0_15px_rgba(57,255,20,0.3)] hover:scale-110 active:scale-95"
+          >
+            {isNightMode ? (
+              <Sun className="w-4 h-4 text-[#39FF14] animate-spin-slow" />
+            ) : (
+              <Moon className="w-4 h-4 text-[#2B2BFF]" />
+            )}
+          </button>
+
           {currentUser ? (
             <div className="relative">
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 p-1 pr-3 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-all cursor-pointer shadow-xs"
+                className="flex items-center gap-2 p-1 pr-3 rounded-full border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer shadow-xs"
               >
                 <img
                   src={currentUser.avatar}
                   alt={currentUser.name}
-                  className="w-7 h-7 rounded-full object-cover ring-2 ring-[#2B2BFF]/30"
+                  className="w-7 h-7 rounded-full object-cover ring-2 ring-[#2B2BFF]/30 dark:ring-[#39FF14]/40"
                 />
                 <div className="text-left text-xs leading-tight hidden sm:block">
-                  <p className="font-bold text-[#0A1128] line-clamp-1">{currentUser.name}</p>
-                  <p className="text-[10px] uppercase font-mono font-bold text-[#2B2BFF]">
+                  <p className="font-bold text-[#0A1128] dark:text-white line-clamp-1">{currentUser.name}</p>
+                  <p className="text-[10px] uppercase font-mono font-bold text-[#2B2BFF] dark:text-[#39FF14]">
                     {currentUser.role}
                   </p>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               </button>
 
               {dropdownOpen && (
                 <div
-                  className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-[0_15px_40px_rgba(10,17,40,0.15)] border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                  className="absolute right-0 mt-2 w-60 bg-white dark:bg-[#0A1128] rounded-2xl shadow-[0_15px_40px_rgba(10,17,40,0.15)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.8)] border border-slate-200 dark:border-white/15 py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
                   onClick={() => setDropdownOpen(false)}
                 >
-                  <div className="px-4 py-2 border-b border-slate-100">
-                    <p className="text-[11px] text-slate-500">Signed in as</p>
-                    <p className="text-xs font-bold text-[#0A1128] truncate">{currentUser.email}</p>
+                  <div className="px-4 py-2 border-b border-slate-100 dark:border-white/10">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Signed in as</p>
+                    <p className="text-xs font-bold text-[#0A1128] dark:text-white truncate">{currentUser.email}</p>
                   </div>
                   <div className="py-1">
                     <Link
                       to={getDashboardPath()}
-                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
                     >
-                      <ShieldCheck className="w-4 h-4 text-[#2B2BFF]" />
+                      <ShieldCheck className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
                       <span>My Dashboard</span>
                     </Link>
                     <Link
                       to="/my-reports"
-                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
                     >
                       <AlertTriangle className="w-4 h-4 text-[#FF9500]" />
                       <span>My Reports</span>
                     </Link>
                     <Link
                       to="/privacy-settings"
-                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+                      className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
                     >
-                      <Lock className="w-4 h-4 text-[#2B2BFF]" />
+                      <Lock className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
                       <span>Privacy & Consent</span>
                     </Link>
                   </div>
-                  <div className="border-t border-slate-100 pt-1">
+                  <div className="border-t border-slate-100 dark:border-white/10 pt-1">
                     <button
                       onClick={logout}
-                      className="flex items-center gap-2 w-full text-left px-4 py-2 text-xs font-semibold text-[#DC2626] hover:bg-red-50"
+                      className="flex items-center gap-2 w-full text-left px-4 py-2 text-xs font-semibold text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/30"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sign Out</span>
@@ -348,7 +366,7 @@ export function Navbar() {
             <div className="hidden sm:flex items-center gap-2">
               <Link
                 to="/login"
-                className="px-3.5 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-[#2B2BFF] rounded-full transition-colors"
+                className="px-3.5 py-1.5 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 hover:text-[#2B2BFF] dark:hover:text-[#39FF14] rounded-full transition-colors"
               >
                 Sign In
               </Link>
@@ -367,86 +385,110 @@ export function Navbar() {
           {/* Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-full text-slate-700 hover:bg-slate-100 transition-colors"
+            className="lg:hidden p-2 rounded-full text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#2B2BFF]" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-[#2B2BFF] dark:text-[#39FF14]" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden mt-2 max-w-7xl mx-auto bg-white rounded-3xl p-5 shadow-[0_15px_40px_rgba(10,17,40,0.15)] border border-slate-200/90 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200">
-          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-100">
+        <div className="lg:hidden mt-2 max-w-7xl mx-auto bg-white dark:bg-[#0A1128] rounded-3xl p-5 shadow-[0_15px_40px_rgba(10,17,40,0.15)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.8)] border border-slate-200/90 dark:border-white/15 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200">
+          {/* Mobile Night Mode Switcher Row */}
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
+            <div className="flex items-center gap-2">
+              {isNightMode ? (
+                <Moon className="w-4 h-4 text-[#39FF14]" />
+              ) : (
+                <Sun className="w-4 h-4 text-[#2B2BFF]" />
+              )}
+              <span className="text-xs font-mono font-bold text-slate-700 dark:text-white">
+                {isNightMode ? 'Night Mode Active' : 'Light Mode Active'}
+              </span>
+            </div>
+            <button
+              onClick={toggleTheme}
+              className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
+                isNightMode
+                  ? 'bg-[#39FF14] text-[#0A1128] shadow-glow-green'
+                  : 'bg-slate-200 text-slate-700'
+              }`}
+            >
+              {isNightMode ? 'NIGHT' : 'LIGHT'}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-100 dark:border-white/10">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+              className="px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
             >
               Home
             </Link>
             <Link
               to="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+              className="px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
             >
               About
             </Link>
             <button
               onClick={() => { scrollToSection('#services'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+              className="text-left px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
             >
               Services
             </button>
             <button
               onClick={() => { scrollToSection('#pricing'); setMobileMenuOpen(false); }}
-              className="text-left px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF]"
+              className="text-left px-3 py-2 rounded-xl text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:bg-[#2B2BFF]/10 hover:text-[#2B2BFF] dark:hover:text-[#39FF14]"
             >
               Prices
             </button>
           </div>
 
           <div className="space-y-1.5">
-            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block px-1">
+            <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block px-1">
               Portals & Verification Tools
             </span>
             <Link
               to="/verify-offer"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <span>Instant Offer Verification</span>
-              <FileSearch className="w-4 h-4 text-[#2B2BFF]" />
+              <FileSearch className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
             </Link>
             <Link
               to="/candidate-dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <span>Candidate Dashboard</span>
-              <User className="w-4 h-4 text-[#2B2BFF]" />
+              <User className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
             </Link>
             <Link
               to="/hr-dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <span>HR Enterprise Desk</span>
-              <Building2 className="w-4 h-4 text-[#2B2BFF]" />
+              <Building2 className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
             </Link>
             <Link
               to="/admin-reports"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <span>Admin Fraud Triage</span>
-              <ShieldAlert className="w-4 h-4 text-[#2B2BFF]" />
+              <ShieldAlert className="w-4 h-4 text-[#2B2BFF] dark:text-[#39FF14]" />
             </Link>
             <Link
               to="/fraud-reporting"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <span>Report a Problem / Scam</span>
               <AlertTriangle className="w-4 h-4 text-[#FF9500]" />
@@ -454,19 +496,19 @@ export function Navbar() {
             <Link
               to="/blacklist-directory"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
             >
               <span>Blacklist Directory</span>
               <ShieldCheck className="w-4 h-4 text-[#39FF14]" />
             </Link>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <div className="pt-2 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
             {!currentUser && (
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center py-2 text-xs font-mono font-bold text-slate-700 border border-slate-200 rounded-full"
+                className="flex-1 text-center py-2 text-xs font-mono font-bold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/15 rounded-full"
               >
                 Sign In
               </Link>

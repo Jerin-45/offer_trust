@@ -20,6 +20,15 @@
   --border-green: #39FF14;
 }
 
+.dark {
+  --bg-white: #0A1128;
+  --bg-light-blue: #070B19;
+  --bg-card: #0E1736;
+  --text-navy: #FFFFFF;
+  --text-muted: #94A3B8;
+  --border-light: rgba(255, 255, 255, 0.12);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
