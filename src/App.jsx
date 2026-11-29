@@ -37,7 +37,7 @@ export default function App() {
         <DatabaseProvider>
           <NotificationProvider>
             <SmoothScroll>
-              <BrowserRouter>
+              <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <Routes>
               {/* 1. Landing Page */}
               <Route path="/" element={<LandingPage />} />
