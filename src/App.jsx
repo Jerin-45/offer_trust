@@ -28,6 +28,7 @@ import { PrivacySettingsPage } from './pages/PrivacySettingsPage';
 import { SystemArchitecturePage } from './pages/SystemArchitecturePage';
 import { SmoothScroll } from './components/common/SmoothScroll';
 import { OfferTrustAIChatbot } from './components/chatbot/OfferTrustAIChatbot';
+import { FloatingThemeToggle } from './components/common/FloatingThemeToggle';
 
 export default function App() {
   return (
@@ -103,6 +104,9 @@ export default function App() {
               {/* Fallback to Home */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+
+            {/* Global Floating Day/Night Theme Switcher */}
+            <FloatingThemeToggle />
 
             {/* Global AI Chatbot Assistant for Website Questions */}
             <OfferTrustAIChatbot />

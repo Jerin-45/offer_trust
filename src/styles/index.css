@@ -74,6 +74,19 @@ html.lenis, html.lenis body {
   overflow: hidden;
 }
 
+/* Smooth Day/Night Mode Transition */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease, fill 0.25s ease, box-shadow 0.25s ease !important;
+  transition-delay: 0 !important;
+}
+
+.dark p {
+  color: #94A3B8;
+}
+
 /* Modern SaaS Agency Cards */
 .saas-card {
   background: #FFFFFF;
@@ -87,6 +100,17 @@ html.lenis, html.lenis body {
   transform: translateY(-6px);
   border-color: #39FF14;
   box-shadow: 0 20px 40px -15px rgba(43, 43, 255, 0.12), 0 0 25px rgba(57, 255, 20, 0.35);
+}
+
+.dark .saas-card {
+  background: #0A1128;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.dark .saas-card:hover {
+  border-color: #39FF14;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px rgba(57, 255, 20, 0.35);
 }
 
 /* Button sliding fill on hover */
@@ -244,11 +268,28 @@ html.lenis, html.lenis body {
   box-shadow: 0 16px 36px -12px rgba(43, 43, 255, 0.12), 0 0 20px rgba(57, 255, 20, 0.2);
 }
 
+.dark .glass-card {
+  background: #0A1128;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.5);
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(57, 255, 20, 0.5);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 20px rgba(57, 255, 20, 0.25);
+}
+
 .jira-card {
   background: #FFFFFF;
   border: 1px solid rgba(43, 43, 255, 0.12);
   border-radius: 1.25rem;
   box-shadow: 0 4px 20px -2px rgba(10, 17, 40, 0.06);
+}
+
+.dark .jira-card {
+  background: #0A1128;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
 }
 
 /* Pill Badges in Royal-Blue & Neon-Green Palette */
@@ -262,10 +303,22 @@ html.lenis, html.lenis body {
   border: 1px solid rgba(57, 255, 20, 0.4);
 }
 
+.dark .lozenge-success {
+  background: rgba(57, 255, 20, 0.18);
+  color: #39FF14;
+  border-color: rgba(57, 255, 20, 0.45);
+}
+
 .lozenge-inprogress {
   background: rgba(43, 43, 255, 0.1);
   color: #2B2BFF;
   border: 1px solid rgba(43, 43, 255, 0.25);
+}
+
+.dark .lozenge-inprogress {
+  background: rgba(43, 43, 255, 0.2);
+  color: #9EA8FF;
+  border-color: rgba(43, 43, 255, 0.4);
 }
 
 .lozenge-warning {
@@ -274,10 +327,22 @@ html.lenis, html.lenis body {
   border: 1px solid rgba(255, 149, 0, 0.35);
 }
 
+.dark .lozenge-warning {
+  background: rgba(255, 149, 0, 0.18);
+  color: #FFB340;
+  border-color: rgba(255, 149, 0, 0.4);
+}
+
 .lozenge-danger {
   background: rgba(255, 59, 48, 0.15);
   color: #DC2626;
   border: 1px solid rgba(255, 59, 48, 0.35);
+}
+
+.dark .lozenge-danger {
+  background: rgba(255, 59, 48, 0.18);
+  color: #FF6961;
+  border-color: rgba(255, 59, 48, 0.4);
 }
 
 .lozenge-purple {
@@ -286,10 +351,22 @@ html.lenis, html.lenis body {
   border: 1px solid rgba(43, 43, 255, 0.3);
 }
 
+.dark .lozenge-purple {
+  background: rgba(43, 43, 255, 0.2);
+  color: #9EA8FF;
+  border-color: rgba(43, 43, 255, 0.4);
+}
+
 .lozenge-default {
   background: rgba(10, 17, 40, 0.06);
   color: #334155;
   border: 1px solid rgba(10, 17, 40, 0.12);
+}
+
+.dark .lozenge-default {
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 /* Accessibility Focus Indicators */

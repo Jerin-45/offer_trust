@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import {
   LayoutDashboard,
   UploadCloud,
@@ -19,11 +20,14 @@ import {
   ShieldCheck,
   PanelLeftClose,
   PanelLeftOpen,
-  X
+  X,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollapse }) {
   const { currentUser } = useAuth();
+  const { isNightMode, setDayMode, setNightMode, toggleTheme } = useTheme();
   const location = useLocation();
 
   const role = currentUser?.role || 'candidate';
@@ -191,6 +195,66 @@ export function Sidebar({ mobileOpen, onClose, collapsed = false, onToggleCollap
             })}
           </nav>
         </div>
+
+        {/* Day / Night Theme Switcher in Sidebar Footer */}
+        {!collapsed ? (
+          <div className="p-3 sm:p-4 pt-0">
+            <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/90 dark:border-white/10 space-y-2">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
+                  Theme
+                </span>
+                <span className="text-[10px] font-mono font-bold text-[#0A1128] dark:text-[#39FF14]">
+                  {isNightMode ? '🌙 Night Active' : '☀️ Day Active'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={setDayMode}
+                  title="Switch to Day Mode (Light)"
+                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+                    !isNightMode
+                      ? 'bg-white text-[#0A1128] border-slate-300 shadow-2xs font-black'
+                      : 'bg-transparent text-slate-500 border-transparent hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+                  }`}
+                >
+                  <Sun className={`w-3.5 h-3.5 ${!isNightMode ? 'text-amber-500' : ''}`} />
+                  <span>Day</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={setNightMode}
+                  title="Switch to Night Mode (Dark)"
+                  className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+                    isNightMode
+                      ? 'bg-[#0A1128] text-[#39FF14] border-[#39FF14]/50 shadow-[0_0_10px_rgba(57,255,20,0.3)] font-black'
+                      : 'bg-transparent text-slate-500 border-transparent hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+                  }`}
+                >
+                  <Moon className={`w-3.5 h-3.5 ${isNightMode ? 'text-[#39FF14]' : ''}`} />
+                  <span>Night</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="p-2 flex justify-center">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={isNightMode ? 'Switch to Day Mode (Alt+T)' : 'Switch to Night Mode (Alt+T)'}
+              aria-label={isNightMode ? 'Switch to Day Mode' : 'Switch to Night Mode'}
+              className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                isNightMode
+                  ? 'bg-[#0A1128] text-[#39FF14] border-[#39FF14]/40 shadow-[0_0_10px_rgba(57,255,20,0.3)]'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 shadow-2xs'
+              }`}
+            >
+              {isNightMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[#2B2BFF]" />}
+            </button>
+          </div>
+        )}
 
         {/* Bottom Assurance Banner */}
         {!collapsed && (

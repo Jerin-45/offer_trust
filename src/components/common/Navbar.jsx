@@ -281,22 +281,45 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Right Action: Night Mode Toggle + Green CTA + User Profile */}
+        {/* Right Action: Day / Night Mode Switcher + Green CTA + User Profile */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Night Mode Toggle Button */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={isNightMode ? 'Switch to Light Mode' : 'Switch to Night Mode'}
-            title={isNightMode ? 'Switch to Light Mode' : 'Switch to Night Mode'}
-            className="p-2 sm:p-2.5 rounded-full border transition-all cursor-pointer shadow-xs bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 dark:bg-white/10 dark:hover:bg-white/20 dark:text-[#39FF14] dark:border-white/15 dark:shadow-[0_0_15px_rgba(57,255,20,0.3)] hover:scale-110 active:scale-95"
+          {/* Day / Night Mode Segmented Pill Switcher */}
+          <div
+            className="flex items-center p-0.5 rounded-full bg-slate-100 dark:bg-white/10 border border-slate-200/90 dark:border-white/15 shadow-xs transition-all"
+            role="group"
+            aria-label="Color theme switcher (Day or Night mode)"
           >
-            {isNightMode ? (
-              <Sun className="w-4 h-4 text-[#39FF14] animate-spin-slow" />
-            ) : (
-              <Moon className="w-4 h-4 text-[#2B2BFF]" />
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setTheme('light')}
+              aria-label="Switch to Day Mode"
+              aria-pressed={!isNightMode}
+              title="Day Mode (Light)"
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
+                !isNightMode
+                  ? 'bg-white text-[#0A1128] shadow-[0_2px_8px_rgba(10,17,40,0.12)] border border-slate-200/80 scale-102'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              <Sun className={`w-3.5 h-3.5 ${!isNightMode ? 'text-amber-500 stroke-[2.5]' : 'text-slate-400'}`} />
+              <span className="hidden sm:inline">Day</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme('dark')}
+              aria-label="Switch to Night Mode"
+              aria-pressed={isNightMode}
+              title="Night Mode (Dark)"
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
+                isNightMode
+                  ? 'bg-[#0A1128] text-[#39FF14] shadow-[0_0_12px_rgba(57,255,20,0.45)] border border-[#39FF14]/40 scale-102'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+              }`}
+            >
+              <Moon className={`w-3.5 h-3.5 ${isNightMode ? 'text-[#39FF14] stroke-[2.5]' : 'text-slate-400'}`} />
+              <span className="hidden sm:inline">Night</span>
+            </button>
+          </div>
 
           {currentUser ? (
             <div className="relative">
@@ -396,28 +419,40 @@ export function Navbar() {
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden mt-2 max-w-7xl mx-auto bg-white dark:bg-[#0A1128] rounded-3xl p-5 shadow-[0_15px_40px_rgba(10,17,40,0.15)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.8)] border border-slate-200/90 dark:border-white/15 space-y-3 animate-in fade-in slide-in-from-top-4 duration-200">
-          {/* Mobile Night Mode Switcher Row */}
-          <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
-            <div className="flex items-center gap-2">
-              {isNightMode ? (
-                <Moon className="w-4 h-4 text-[#39FF14]" />
-              ) : (
-                <Sun className="w-4 h-4 text-[#2B2BFF]" />
-              )}
-              <span className="text-xs font-mono font-bold text-slate-700 dark:text-white">
-                {isNightMode ? 'Night Mode Active' : 'Light Mode Active'}
+          {/* Mobile Day & Night Mode Switcher Card */}
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-mono font-bold">
+              <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">Theme Mode</span>
+              <span className="text-[#0A1128] dark:text-[#39FF14] text-[11px]">
+                {isNightMode ? '🌙 Night Mode Active' : '☀️ Day Mode Active'}
               </span>
             </div>
-            <button
-              onClick={toggleTheme}
-              className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
-                isNightMode
-                  ? 'bg-[#39FF14] text-[#0A1128] shadow-glow-green'
-                  : 'bg-slate-200 text-slate-700'
-              }`}
-            >
-              {isNightMode ? 'NIGHT' : 'LIGHT'}
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setTheme('light')}
+                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer border ${
+                  !isNightMode
+                    ? 'bg-white text-[#0A1128] border-slate-300 shadow-xs'
+                    : 'bg-transparent text-slate-500 border-transparent hover:bg-white/5'
+                }`}
+              >
+                <Sun className={`w-4 h-4 ${!isNightMode ? 'text-amber-500' : 'text-slate-400'}`} />
+                <span>Day Mode</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme('dark')}
+                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer border ${
+                  isNightMode
+                    ? 'bg-[#0A1128] text-[#39FF14] border-[#39FF14]/50 shadow-[0_0_12px_rgba(57,255,20,0.3)]'
+                    : 'bg-transparent text-slate-500 border-transparent hover:bg-slate-200/60'
+                }`}
+              >
+                <Moon className={`w-4 h-4 ${isNightMode ? 'text-[#39FF14]' : 'text-slate-400'}`} />
+                <span>Night Mode</span>
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2 pb-3 border-b border-slate-100 dark:border-white/10">

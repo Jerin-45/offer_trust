@@ -12,11 +12,26 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <title>OfferTrust – Transparent and Verified Recruitment Offer Portal</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('offertrust_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) { }
+    })();
+  </script>
 </head>
 
-  <body class="bg-[#F4F7FF] text-[#0A1128] font-sans antialiased selection:bg-[#39FF14] selection:text-[#0A1128] overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<body class="bg-[#F4F7FF] text-[#0A1128] dark:bg-[#070B19] dark:text-white font-sans antialiased selection:bg-[#39FF14] selection:text-[#0A1128] overflow-x-hidden transition-colors duration-300">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 
 </html>
