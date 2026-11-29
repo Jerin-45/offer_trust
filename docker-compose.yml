@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  offertrust-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: offertrust_app
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - NODE_ENV=production
+      - PORT=80
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - offertrust_network
+
+networks:
+  offertrust_network:
+    driver: bridge
