@@ -1,177 +1,220 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Lock, ExternalLink, AlertCircle, FileText, CheckCircle2, ArrowRight } from 'lucide-react';
+import {
+  ShieldCheck,
+  AlertTriangle,
+  ArrowRight,
+  Lock,
+  CheckCircle2,
+  FileText,
+  Mail,
+  Send,
+  Building2,
+  ExternalLink
+} from 'lucide-react';
 
 export function Footer() {
+  const [emailInput, setEmailInput] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (emailInput.trim()) {
+      setSubscribed(true);
+      setEmailInput('');
+    }
+  };
+
   return (
-    <footer className="bg-[#0A0B0E] text-slate-300 border-t border-white/10 font-sans shadow-[0_-4px_30px_rgba(0,0,0,0.5)]">
-      {/* Upper Advisory Banner - Midnight Lime Accent Banner */}
-      <div className="bg-[#14171E] text-white py-3 px-4 border-b border-white/10 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+    <footer className="bg-[#0A1128] text-white relative overflow-hidden border-t-4 border-[#2B2BFF] font-sans">
+      {/* Decorative background doodles */}
+      <div className="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-[#2B2BFF]/10 blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 left-10 w-96 h-96 rounded-full bg-[#39FF14]/5 blur-3xl pointer-events-none"></div>
+      <div className="absolute top-12 left-10 w-32 h-32 rounded-full border border-dashed border-white/10 pointer-events-none"></div>
+
+      {/* Security Advisory Ribbon */}
+      <div className="bg-[#0E1736] border-b border-white/10 py-3.5 px-4 relative z-10">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded-full bg-[#CCFF00]/15 text-[#CCFF00] flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(204,255,0,0.2)]">
-              <AlertCircle className="w-3.5 h-3.5" />
+            <div className="w-6 h-6 rounded-full bg-[#39FF14]/20 text-[#39FF14] flex items-center justify-center flex-shrink-0">
+              <AlertTriangle className="w-3.5 h-3.5" />
             </div>
-            <span>
-              <strong className="font-bold text-white">Recruitment Security Advisory:</strong> Legitimate enterprises never ask for refundable deposits, registration fees, or equipment payments during recruitment.
+            <span className="text-slate-300">
+              <strong className="text-white font-heading">Recruitment Fraud Advisory:</strong> Legitimate enterprises never ask for caution deposits, training fees, or hardware fees during hiring.
             </span>
           </div>
+
           <Link
             to="/fraud-reporting"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#CCFF00] hover:bg-[#D4FF00] text-[#0A0B0E] font-extrabold text-xs rounded-full shadow-[0_0_15px_rgba(204,255,0,0.35)] transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] font-mono font-bold text-xs rounded-full shadow-[0_0_15px_rgba(57,255,20,0.4)] transition-all hover:scale-105"
           >
-            <span>Report Incident</span>
+            <span>Report Scam</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
-          {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#CCFF00] flex items-center justify-center text-[#0A0B0E] shadow-[0_0_20px_rgba(204,255,0,0.4)]">
-                <ShieldCheck className="w-6 h-6 stroke-[2.4]" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
+          {/* Brand Info & Mission (Col 1-5) */}
+          <div className="lg:col-span-5 space-y-4">
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="w-9 h-9 rounded-2xl bg-[#2B2BFF] flex items-center justify-center text-white shadow-[0_0_20px_rgba(43,43,255,0.5)]">
+                <ShieldCheck className="w-5 h-5 text-[#39FF14] stroke-[2.6]" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xl font-black tracking-tight text-white">
-                    Offer<span className="text-[#CCFF00]">Trust</span>
-                  </span>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#CCFF00]/15 text-[#CCFF00] border border-[#CCFF00]/30">
-                    Enterprise
-                  </span>
-                </div>
-                <p className="text-xs text-slate-400 font-medium">Recruitment Offer Verification & Trust Portal</p>
-              </div>
-            </div>
+              <span className="text-xl font-heading font-black tracking-tight text-white">
+                Offer<span className="text-[#39FF14]">Trust</span>
+              </span>
+              <span className="text-[9px] font-mono font-bold bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40 px-2 py-0.5 rounded-full">
+                SaaS PORTAL
+              </span>
+            </Link>
 
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              OfferTrust empowers job seekers, HR leaders, and enterprises to detect counterfeit recruitment letters, eliminate duplicate hiring claims, and foster transparent, consent-governed salary sharing.
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md font-normal">
+              A transparent, cryptographic recruitment offer verification platform helping candidates, recruiters, and verified enterprises eliminate document forgery, dual employment fraud, and fake agency scams.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 bg-white/[0.05] px-3.5 py-1.5 rounded-full border border-white/10 text-white font-medium shadow-xs backdrop-blur-md">
-                <Lock className="w-3.5 h-3.5 text-[#CCFF00]" />
-                SHA-256 Tamper-Proof
+            {/* Newsletter Subscription Form */}
+            <div className="pt-2">
+              <span className="text-xs font-mono font-bold text-[#39FF14] uppercase tracking-wider block mb-2">
+                Subscribe to Scam Intelligence Updates:
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/[0.05] px-3.5 py-1.5 rounded-full border border-white/10 text-white font-medium shadow-xs backdrop-blur-md">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#CCFF00]" />
-                MCA & CIN Validated
-              </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/[0.05] px-3.5 py-1.5 rounded-full border border-white/10 text-white font-medium shadow-xs backdrop-blur-md">
-                <FileText className="w-3.5 h-3.5 text-white" />
-                ISO 27001 Ready
-              </span>
+              {subscribed ? (
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#39FF14] bg-[#39FF14]/15 p-3 rounded-2xl border border-[#39FF14]/40">
+                  <CheckCircle2 className="w-4 h-4 text-[#39FF14]" />
+                  <span>Subscribed to recruitment threat advisories!</span>
+                </div>
+              ) : (
+                <form onSubmit={handleSubscribe} className="flex items-center gap-2 max-w-md">
+                  <div className="relative flex-1">
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="email"
+                      value={emailInput}
+                      onChange={(e) => setEmailInput(e.target.value)}
+                      placeholder="Enter your corporate email..."
+                      required
+                      className="w-full text-xs pl-10 pr-3 py-2.5 rounded-full bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-[#39FF14]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] font-mono font-bold text-xs rounded-full shadow-[0_0_15px_rgba(57,255,20,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer flex-shrink-0"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              )}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-white/10">
-              Core Portals
+          {/* Quick Links Column 1: Candidates (Col 6-7) */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-xs font-heading font-black text-white uppercase tracking-wider pb-1 border-b border-white/10">
+              For Candidates
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-xs font-mono text-slate-300">
               <li>
-                <Link to="/candidate-dashboard" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Candidate Dashboard
+                <Link to="/candidate-dashboard" className="hover:text-[#39FF14] transition-colors">
+                  Candidate Hub
                 </Link>
               </li>
               <li>
-                <Link to="/hr-dashboard" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  HR / Company Desk
+                <Link to="/upload-offer" className="hover:text-[#39FF14] transition-colors">
+                  Upload Offer
                 </Link>
               </li>
               <li>
-                <Link to="/admin-dashboard" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Admin Governance Bureau
+                <Link to="/verify-offer" className="hover:text-[#39FF14] transition-colors">
+                  Verify Letter
                 </Link>
               </li>
               <li>
-                <Link to="/company-verification" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Company Directory
+                <Link to="/my-reports" className="hover:text-[#39FF14] transition-colors">
+                  My Reports
                 </Link>
               </li>
               <li>
-                <Link to="/system-architecture" className="text-[#CCFF00] font-semibold hover:underline">
-                  20 System Concepts
+                <Link to="/privacy-settings" className="hover:text-[#39FF14] transition-colors">
+                  Salary Privacy
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Verification Tools */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-white/10">
-              Verification Engine
+          {/* Quick Links Column 2: Companies (Col 8-9) */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-xs font-heading font-black text-white uppercase tracking-wider pb-1 border-b border-white/10">
+              For Enterprises
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2 text-xs font-mono text-slate-300">
               <li>
-                <Link to="/verify-offer" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Offer Verification Dossier
+                <Link to="/hr-dashboard" className="hover:text-[#39FF14] transition-colors">
+                  Enterprise Desk
                 </Link>
               </li>
               <li>
-                <Link to="/upload-offer" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Cryptographic File Ingestion
+                <Link to="/company-verification" className="hover:text-[#39FF14] transition-colors">
+                  Company Registry
                 </Link>
               </li>
               <li>
-                <Link to="/blacklist-directory" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Evidence-Backed Blacklist
+                <Link to="/blacklist-directory" className="hover:text-[#39FF14] transition-colors">
+                  Blacklist Registry
                 </Link>
               </li>
               <li>
-                <Link to="/fraud-reporting" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Recruitment Scam Intake
+                <Link to="/hr-dashboard#fraud-responses" className="hover:text-[#39FF14] transition-colors">
+                  Scam Alerts
                 </Link>
               </li>
               <li>
-                <Link to="/verification-history" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Platform Audit Ledger
+                <Link to="/system-architecture" className="hover:text-[#39FF14] transition-colors">
+                  Architecture Telemetry
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Privacy & Governance */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4 pb-1 border-b border-white/10">
-              Trust & Security
+          {/* Quick Links Column 3: Trust & Governance (Col 10-12) */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-xs font-heading font-black text-white uppercase tracking-wider pb-1 border-b border-white/10">
+              Trust & Governance
             </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/privacy-settings" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Consent Management & CTC
+            <div className="space-y-2 text-xs text-slate-300">
+              <div className="flex items-center gap-2">
+                <Lock className="w-3.5 h-3.5 text-[#39FF14]" />
+                <span className="font-mono">SHA-256 Cryptographic Hash</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#39FF14]" />
+                <span className="font-mono">MCA Registered CIN Validation</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <FileText className="w-3.5 h-3.5 text-[#39FF14]" />
+                <span className="font-mono">GDPR & DPDP Consent Compliant</span>
+              </div>
+              <div className="pt-2">
+                <Link
+                  to="/admin-reports"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#39FF14] hover:underline"
+                >
+                  <span>Admin Triage Hub →</span>
                 </Link>
-              </li>
-              <li>
-                <Link to="/how-it-works" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Cryptographic Hashing Model
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-slate-400 hover:text-[#CCFF00] transition-colors">
-                  Mission & Anti-Fraud Standards
-                </Link>
-              </li>
-              <li>
-                <span className="text-xs text-slate-500 block pt-1">
-                  Compliance: MCA MCA-21, DPDP Act 2023, ISO 27001 SOC-2 Type II
-                </span>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} OfferTrust Inc. All rights reserved. Built for recruitment security and trust.</p>
-          <div className="flex items-center gap-6">
-            <Link to="/privacy-settings" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/how-it-works" className="hover:text-white transition-colors">Terms of Verification</Link>
-            <Link to="/system-architecture" className="hover:text-[#CCFF00] transition-colors font-mono">System Health: 99.99%</Link>
+        {/* Bottom Copyright & Badges */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+          <p>© {new Date().getFullYear()} OfferTrust Inc. All rights reserved. Designed for Modern Recruitment Integrity.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/about" className="hover:text-white transition-colors">About Us</Link>
+            <span>•</span>
+            <Link to="/how-it-works" className="hover:text-white transition-colors">How It Works</Link>
+            <span>•</span>
+            <Link to="/privacy-settings" className="hover:text-white transition-colors">Security Standards</Link>
           </div>
         </div>
       </div>

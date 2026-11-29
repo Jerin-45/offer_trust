@@ -7,125 +7,132 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 60% Main Color: Midnight Black
-        midnight: {
-          950: '#050608',
-          900: '#0A0B0E', // Main 60% Canvas
-          850: '#0F1116',
-          800: '#14171E', // Panel & Card Surface
-          750: '#181C25',
-          700: '#1E2330', // Deep Borders
-          600: '#2A3142',
+        // Modern SaaS Agency Palette
+        // 1. Bold Royal Blue Palette (#2B2BFF)
+        royal: {
+          50: '#F0F2FF',
+          100: '#E2E6FF',
+          200: '#C7CEFF',
+          300: '#9EA8FF',
+          400: '#6E78FF',
+          500: '#2B2BFF', // Signature Royal Blue
+          600: '#1A1AFF',
+          700: '#1212C7',
+          800: '#0F0F80',
+          900: '#0A0A54',
+          glow: 'rgba(43, 43, 255, 0.45)',
         },
-        // 30% Second Color: Pure White & Crisp Luminance
-        pure: {
+        // 2. Neon Green Palette (#39FF14)
+        neon: {
+          green: '#39FF14', // Signature Neon Green
+          400: '#5AFF3B',
+          500: '#39FF14',
+          600: '#32E612',
+          700: '#26B30C',
+          800: '#1B8008',
+          glow: 'rgba(57, 255, 20, 0.55)',
+        },
+        // 3. Dark Navy Text & Accents (#0A1128)
+        navy: {
+          950: '#050914',
+          900: '#0A1128', // Signature Dark Navy Text
+          850: '#0E1736',
+          800: '#141E46',
+          700: '#1E2D69',
+          600: '#2A3F8F',
+          500: '#3853B8',
+          400: '#64748B', // Secondary text
+          300: '#94A3B8', // Muted text
+          200: '#CBD5E1',
+          100: '#E2E8F0',
+          50: '#F8FAFC',
+        },
+        // 4. Clean White and Light-Blue Canvas (#FFFFFF & #F4F7FF)
+        canvas: {
           white: '#FFFFFF',
-          silver: '#F1F5F9',
-          slate: '#E2E8F0',
-          muted: '#94A3B8',
+          light: '#F4F7FF',
+          blue: '#EDF2FF',
+          subtle: '#E8EFFF',
+          card: '#FFFFFF',
         },
-        // 10% Accent Color: Electric / Cyber Lime Green
+        // Compatibility Aliases for components
         lime: {
-          neon: '#CCFF00', // Signature Neon Lime
-          400: '#D4FF00',
-          500: '#CCFF00',
-          600: '#A3E635',
-          700: '#84CC16',
-          800: '#65A30D',
-          glow: 'rgba(204, 255, 0, 0.4)',
+          neon: '#39FF14',
+          500: '#39FF14',
+          glow: 'rgba(57, 255, 20, 0.5)',
         },
-        // Apple & Primary compatibility aliases mapped to 60-30-10 palette
-        apple: {
-          blue: '#CCFF00',       // Accent Electric Lime
-          blueHover: '#D4FF00',
-          indigo: '#A3E635',     // Accent Bright Lime
-          purple: '#E2E8F0',     // Pure White Accent
-          cyan: '#CCFF00',       // Cyber Lime
-          mint: '#CCFF00',       // Lime Green (Verified)
-          teal: '#A3E635',
-          orange: '#FF9500',     // Alert Orange
-          red: '#FF3B30',        // Destructive Coral Red
-          textPrimary: '#FFFFFF', // 30% Pure White
-          textSecondary: '#E2E8F0',
-          textMuted: '#94A3B8',
-          canvas: '#0A0B0E',     // 60% Midnight Black
-          card: 'rgba(20, 23, 30, 0.75)',
-          glassBorder: 'rgba(255, 255, 255, 0.1)',
-          subtleBorder: 'rgba(255, 255, 255, 0.08)',
+        midnight: {
+          950: '#0A1128',
+          900: '#0A1128',
+          850: '#0E1736',
+          800: '#141E46',
         },
         primary: {
-          50: '#F7FEE7',
-          100: '#ECFCCB',
-          200: '#D9F99D',
-          300: '#BEF264',
-          400: '#D4FF00',
-          500: '#CCFF00',       // Electric Lime
-          600: '#A3E635',
-          700: '#84CC16',
-          800: '#65A30D',
-          900: '#4D7C0F',
-        },
-        surface: {
-          50: '#0A0B0E',
-          100: '#0F1116',
-          200: '#14171E',
+          50: '#F0F2FF',
+          100: '#E2E6FF',
+          500: '#2B2BFF',
+          600: '#1A1AFF',
+          700: '#1212C7',
         },
         success: {
-          50: '#F7FEE7',
-          500: '#CCFF00',       // Lime Green
-          600: '#A3E635',
+          500: '#39FF14',
+          600: '#32E612',
         },
         warning: {
-          50: '#FFF8E6',
           500: '#FF9500',
-          600: '#E08200',
         },
         danger: {
-          50: '#FEECEB',
           500: '#FF3B30',
-          600: '#D92D20',
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"Roboto Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        heading: ['"JetBrains Mono"', '"Roboto Mono"', 'monospace'],
       },
       boxShadow: {
-        'glass-sm': '0 4px 16px 0 rgba(0, 0, 0, 0.4)',
-        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(255, 255, 255, 0.08)',
-        'glass-lg': '0 16px 48px -8px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.12)',
-        'glass-hover': '0 20px 40px -12px rgba(0, 0, 0, 0.9), 0 0 25px rgba(204, 255, 0, 0.25)',
-        'glow-lime': '0 0 25px -2px rgba(204, 255, 0, 0.45)',
-        'glow-lime-lg': '0 0 45px -4px rgba(204, 255, 0, 0.65)',
-        'glow-white': '0 0 30px -4px rgba(255, 255, 255, 0.35)',
+        'glow-green': '0 0 25px -2px rgba(57, 255, 20, 0.5)',
+        'glow-green-lg': '0 0 45px -4px rgba(57, 255, 20, 0.75)',
+        'glow-blue': '0 0 30px -4px rgba(43, 43, 255, 0.45)',
+        'glow-blue-lg': '0 0 50px -6px rgba(43, 43, 255, 0.65)',
+        'saas-card': '0 10px 30px -10px rgba(10, 17, 40, 0.08), 0 0 1px 1px rgba(43, 43, 255, 0.08)',
+        'saas-hover': '0 20px 40px -15px rgba(43, 43, 255, 0.15), 0 0 25px rgba(57, 255, 20, 0.35)',
+        'saas-sticky': '0 8px 32px 0 rgba(10, 17, 40, 0.12), 0 1px 2px 0 rgba(43, 43, 255, 0.08)',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
-        'glow-lime': {
-          '0%': { boxShadow: '0 0 15px rgba(204, 255, 0, 0.25)' },
-          '100%': { boxShadow: '0 0 35px rgba(204, 255, 0, 0.65)' },
+        'doodle-float': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-12px) rotate(4deg)' },
         },
-        'neon-pulse': {
-          '0%, 100%': { opacity: '1', filter: 'drop-shadow(0 0 10px #CCFF00)' },
-          '50%': { opacity: '0.6', filter: 'drop-shadow(0 0 3px #CCFF00)' },
+        'doodle-float-alt': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(10px) rotate(-4deg)' },
         },
-        'radar-ping': {
-          '0%': { transform: 'scale(0.95)', opacity: '0.8' },
-          '70%, 100%': { transform: 'scale(2.4)', opacity: '0' },
+        'pulse-green': {
+          '0%, 100%': { opacity: '1', filter: 'drop-shadow(0 0 12px #39FF14)' },
+          '50%': { opacity: '0.6', filter: 'drop-shadow(0 0 4px #39FF14)' },
         },
-        shimmer: {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(100%)' },
+        'wave-drift': {
+          '0%': { transform: 'translateX(0)' },
+          '50%': { transform: 'translateX(-2%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        'spin-slow': {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         }
       },
       animation: {
         float: 'float 4s ease-in-out infinite',
-        'glow-lime': 'glow-lime 2s ease-in-out infinite alternate',
-        'neon-pulse': 'neon-pulse 2.5s ease-in-out infinite',
-        'radar-ping': 'radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
-        shimmer: 'shimmer 2.5s infinite linear',
+        'doodle-float': 'doodle-float 5s ease-in-out infinite',
+        'doodle-float-alt': 'doodle-float-alt 6s ease-in-out infinite',
+        'pulse-green': 'pulse-green 2.5s ease-in-out infinite',
+        'wave-drift': 'wave-drift 8s ease-in-out infinite',
+        'spin-slow': 'spin-slow 20s linear infinite',
       },
       backdropBlur: {
         xs: '2px',

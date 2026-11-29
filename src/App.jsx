@@ -8,6 +8,7 @@ import { NotificationProvider } from './context/NotificationContext';
 import { LandingPage } from './pages/LandingPage';
 import { AboutPage } from './pages/AboutPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
+import { ServicesPage } from './pages/ServicesPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { CandidateDashboard } from './pages/CandidateDashboard';
@@ -24,14 +25,16 @@ import { VerificationHistoryPage } from './pages/VerificationHistoryPage';
 import { UserProfilePage } from './pages/UserProfilePage';
 import { PrivacySettingsPage } from './pages/PrivacySettingsPage';
 import { SystemArchitecturePage } from './pages/SystemArchitecturePage';
+import { SmoothScroll } from './components/common/SmoothScroll';
 
 export default function App() {
   return (
     <AuthProvider>
       <DatabaseProvider>
         <NotificationProvider>
-          <BrowserRouter>
-            <Routes>
+          <SmoothScroll>
+            <BrowserRouter>
+              <Routes>
               {/* 1. Landing Page */}
               <Route path="/" element={<LandingPage />} />
 
@@ -40,6 +43,9 @@ export default function App() {
 
               {/* 3. How It Works */}
               <Route path="/how-it-works" element={<HowItWorksPage />} />
+
+              {/* 3b. Services Page */}
+              <Route path="/services" element={<ServicesPage />} />
 
               {/* 4. Login Page */}
               <Route path="/login" element={<LoginPage />} />
@@ -95,8 +101,9 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>
-        </NotificationProvider>
-      </DatabaseProvider>
-    </AuthProvider>
+        </SmoothScroll>
+      </NotificationProvider>
+    </DatabaseProvider>
+  </AuthProvider>
   );
 }
