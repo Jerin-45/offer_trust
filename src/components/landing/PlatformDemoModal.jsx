@@ -403,551 +403,547 @@ export function PlatformDemoModal({ isOpen, onClose, triggerRef }) {
             <div className="space-y-5">
               {/* Step Progress Indicators & Controls Header */}
               <div className="space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/40 font-mono font-black text-xs text-[#39FF14]">
-                        STEP {currentStep + 1} OF {TOTAL_STEPS}
-                      </span>
-                      <h4 className="text-sm sm:text-base font-heading font-black text-white">
-                        {currentStepData.title}
-                      </h4>
-                    </div>
-
-                    {/* Step Controls: Voice, Captions, Replay, Prev, Play/Pause, Next */}
-                    <div className="flex items-center gap-2 flex-wrap self-end sm:self-auto">
-                      {/* Voice On/Off Toggle */}
-                      <button
-                        type="button"
-                        onClick={handleToggleVoice}
-                        title={voiceEnabled ? 'Mute voice narration' : 'Unmute voice narration'}
-                        aria-label={voiceEnabled ? 'Mute voice narration' : 'Enable voice narration'}
-                        className={`p-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                          voiceEnabled
-                            ? 'bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40 shadow-[0_0_10px_rgba(57,255,20,0.2)]'
-                            : 'bg-white/10 text-slate-400 hover:text-white border border-white/10'
-                        }`}
-                      >
-                        {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                        <span className="text-[11px] font-mono font-bold hidden md:inline">
-                          {voiceEnabled ? 'Voice ON' : 'Voice OFF'}
-                        </span>
-                      </button>
-
-                      {/* Volume Slider Trigger / Container */}
-                      <div className="relative">
-                        <button
-                          type="button"
-                          onClick={() => setShowVolumeSlider(!showVolumeSlider)}
-                          title="Adjust Volume"
-                          aria-label="Adjust voice volume"
-                          className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
-                        >
-                          <Sliders className="w-3.5 h-3.5" />
-                        </button>
-
-                        {showVolumeSlider && (
-                          <div className="absolute right-0 top-full mt-2 p-3 rounded-2xl bg-[#070B19] border border-white/20 shadow-2xl z-30 flex items-center gap-2 w-36 animate-in fade-in zoom-in-95">
-                            <Volume1 className="w-3.5 h-3.5 text-slate-400" />
-                            <input
-                              type="range"
-                              min="0"
-                              max="1"
-                              step="0.05"
-                              value={volume}
-                              onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-                              className="w-full accent-[#39FF14] cursor-pointer h-1.5 bg-white/20 rounded-lg"
-                            />
-                            <span className="text-[10px] font-mono text-white">{Math.round(volume * 100)}%</span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Captions Toggle Button */}
-                      <button
-                        type="button"
-                        onClick={() => setShowCaptions(!showCaptions)}
-                        title={showCaptions ? 'Hide captions' : 'Show captions'}
-                        aria-label={showCaptions ? 'Disable captions' : 'Enable captions'}
-                        className={`p-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                          showCaptions
-                            ? 'bg-[#2B2BFF] text-white border border-[#2B2BFF]/50 shadow-sm'
-                            : 'bg-white/10 text-slate-400 hover:text-white border border-white/10'
-                        }`}
-                      >
-                        <Subtitles className="w-3.5 h-3.5" />
-                        <span className="text-[11px] font-mono font-bold hidden md:inline">Captions</span>
-                      </button>
-
-                      {/* Replay */}
-                      <button
-                        type="button"
-                        onClick={handleReplayWalkthrough}
-                        title="Replay walkthrough from step 1"
-                        aria-label="Replay walkthrough from beginning"
-                        className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                      </button>
-
-                      {/* Previous Step */}
-                      <button
-                        type="button"
-                        onClick={handlePrevStep}
-                        disabled={currentStep === 0}
-                        aria-label="Previous step"
-                        className="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white transition-all cursor-pointer"
-                      >
-                        <SkipBack className="w-3.5 h-3.5" />
-                      </button>
-
-                      {/* Play / Pause */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const nextPlay = !isWalkthroughPlaying;
-                          setIsWalkthroughPlaying(nextPlay);
-                          if (!nextPlay) voiceService.pause();
-                          else voiceService.resume();
-                        }}
-                        aria-label={isWalkthroughPlaying ? 'Pause narration and walkthrough' : 'Resume narration and walkthrough'}
-                        className="px-3 py-1.5 rounded-xl bg-[#2B2BFF] hover:bg-[#1A1AFF] text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-                      >
-                        {isWalkthroughPlaying ? (
-                          <>
-                            <Pause className="w-3.5 h-3.5 fill-white" />
-                            <span className="hidden sm:inline">Pause</span>
-                          </>
-                        ) : (
-                          <>
-                            <Play className="w-3.5 h-3.5 fill-white" />
-                            <span className="hidden sm:inline">Resume</span>
-                          </>
-                        )}
-                      </button>
-
-                      {/* Next Step */}
-                      <button
-                        type="button"
-                        onClick={handleNextStep}
-                        disabled={currentStep === TOTAL_STEPS - 1}
-                        aria-label="Next step"
-                        className="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white transition-all cursor-pointer"
-                      >
-                        <SkipForward className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <span className="px-3 py-1 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/40 font-mono font-black text-xs text-[#39FF14]">
+                      STEP {currentStep + 1} OF {TOTAL_STEPS}
+                    </span>
+                    <h4 className="text-sm sm:text-base font-heading font-black text-white">
+                      {currentStepData.title}
+                    </h4>
                   </div>
 
-                  {/* 6 Step Progress Bars */}
-                  <div className="grid grid-cols-6 gap-2">
-                    {DEMO_STEPS.map((step, idx) => {
-                      const isPast = idx < currentStep;
-                      const isCurrent = idx === currentStep;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => handleJumpToStep(idx)}
-                          aria-label={`Jump to step ${idx + 1}: ${step.shortTitle}`}
-                          className="group h-2 rounded-full bg-white/15 overflow-hidden transition-all relative cursor-pointer focus-visible:ring-1 focus-visible:ring-[#39FF14]"
-                        >
-                          <div
-                            className={`h-full transition-all ${
-                              isPast
-                                ? 'w-full bg-[#39FF14]'
-                                : isCurrent
+                  {/* Step Controls: Voice, Captions, Replay, Prev, Play/Pause, Next */}
+                  <div className="flex items-center gap-2 flex-wrap self-end sm:self-auto">
+                    {/* Voice On/Off Toggle */}
+                    <button
+                      type="button"
+                      onClick={handleToggleVoice}
+                      title={voiceEnabled ? 'Mute voice narration' : 'Unmute voice narration'}
+                      aria-label={voiceEnabled ? 'Mute voice narration' : 'Enable voice narration'}
+                      className={`p-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${voiceEnabled
+                          ? 'bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40 shadow-[0_0_10px_rgba(57,255,20,0.2)]'
+                          : 'bg-white/10 text-slate-400 hover:text-white border border-white/10'
+                        }`}
+                    >
+                      {voiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                      <span className="text-[11px] font-mono font-bold hidden md:inline">
+                        {voiceEnabled ? 'Voice ON' : 'Voice OFF'}
+                      </span>
+                    </button>
+
+                    {/* Volume Slider Trigger / Container */}
+                    <div className="relative">
+                      <button
+                        type="button"
+                        onClick={() => setShowVolumeSlider(!showVolumeSlider)}
+                        title="Adjust Volume"
+                        aria-label="Adjust voice volume"
+                        className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
+                      >
+                        <Sliders className="w-3.5 h-3.5" />
+                      </button>
+
+                      {showVolumeSlider && (
+                        <div className="absolute right-0 top-full mt-2 p-3 rounded-2xl bg-[#070B19] border border-white/20 shadow-2xl z-30 flex items-center gap-2 w-36 animate-in fade-in zoom-in-95">
+                          <Volume1 className="w-3.5 h-3.5 text-slate-400" />
+                          <input
+                            type="range"
+                            min="0"
+                            max="1"
+                            step="0.05"
+                            value={volume}
+                            onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
+                            className="w-full accent-[#39FF14] cursor-pointer h-1.5 bg-white/20 rounded-lg"
+                          />
+                          <span className="text-[10px] font-mono text-white">{Math.round(volume * 100)}%</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Captions Toggle Button */}
+                    <button
+                      type="button"
+                      onClick={() => setShowCaptions(!showCaptions)}
+                      title={showCaptions ? 'Hide captions' : 'Show captions'}
+                      aria-label={showCaptions ? 'Disable captions' : 'Enable captions'}
+                      className={`p-2 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${showCaptions
+                          ? 'bg-[#2B2BFF] text-white border border-[#2B2BFF]/50 shadow-sm'
+                          : 'bg-white/10 text-slate-400 hover:text-white border border-white/10'
+                        }`}
+                    >
+                      <Subtitles className="w-3.5 h-3.5" />
+                      <span className="text-[11px] font-mono font-bold hidden md:inline">Captions</span>
+                    </button>
+
+                    {/* Replay */}
+                    <button
+                      type="button"
+                      onClick={handleReplayWalkthrough}
+                      title="Replay walkthrough from step 1"
+                      aria-label="Replay walkthrough from beginning"
+                      className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+
+                    {/* Previous Step */}
+                    <button
+                      type="button"
+                      onClick={handlePrevStep}
+                      disabled={currentStep === 0}
+                      aria-label="Previous step"
+                      className="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white transition-all cursor-pointer"
+                    >
+                      <SkipBack className="w-3.5 h-3.5" />
+                    </button>
+
+                    {/* Play / Pause */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextPlay = !isWalkthroughPlaying;
+                        setIsWalkthroughPlaying(nextPlay);
+                        if (!nextPlay) voiceService.pause();
+                        else voiceService.resume();
+                      }}
+                      aria-label={isWalkthroughPlaying ? 'Pause narration and walkthrough' : 'Resume narration and walkthrough'}
+                      className="px-3 py-1.5 rounded-xl bg-[#2B2BFF] hover:bg-[#1A1AFF] text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                    >
+                      {isWalkthroughPlaying ? (
+                        <>
+                          <Pause className="w-3.5 h-3.5 fill-white" />
+                          <span className="hidden sm:inline">Pause</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-3.5 h-3.5 fill-white" />
+                          <span className="hidden sm:inline">Resume</span>
+                        </>
+                      )}
+                    </button>
+
+                    {/* Next Step */}
+                    <button
+                      type="button"
+                      onClick={handleNextStep}
+                      disabled={currentStep === TOTAL_STEPS - 1}
+                      aria-label="Next step"
+                      className="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-slate-300 hover:text-white transition-all cursor-pointer"
+                    >
+                      <SkipForward className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* 6 Step Progress Bars */}
+                <div className="grid grid-cols-6 gap-2">
+                  {DEMO_STEPS.map((step, idx) => {
+                    const isPast = idx < currentStep;
+                    const isCurrent = idx === currentStep;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => handleJumpToStep(idx)}
+                        aria-label={`Jump to step ${idx + 1}: ${step.shortTitle}`}
+                        className="group h-2 rounded-full bg-white/15 overflow-hidden transition-all relative cursor-pointer focus-visible:ring-1 focus-visible:ring-[#39FF14]"
+                      >
+                        <div
+                          className={`h-full transition-all ${isPast
+                              ? 'w-full bg-[#39FF14]'
+                              : isCurrent
                                 ? 'bg-gradient-to-r from-[#2B2BFF] to-[#39FF14]'
                                 : 'w-0'
                             }`}
-                            style={{ width: isCurrent ? `${stepProgress}%` : undefined }}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
+                          style={{ width: isCurrent ? `${stepProgress}%` : undefined }}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
+              </div>
 
-                {/* Animated Walkthrough Stage Card */}
-                <div className="relative min-h-[320px] rounded-2xl bg-[#070B19] border border-white/10 p-5 sm:p-7 overflow-hidden flex flex-col justify-between shadow-inner">
-                  <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#2B2BFF]/10 rounded-full blur-3xl pointer-events-none" />
-                  <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#39FF14]/5 rounded-full blur-3xl pointer-events-none" />
+              {/* Animated Walkthrough Stage Card */}
+              <div className="relative min-h-[320px] rounded-2xl bg-[#070B19] border border-white/10 p-5 sm:p-7 overflow-hidden flex flex-col justify-between shadow-inner">
+                <div className="absolute top-0 right-1/4 w-80 h-80 bg-[#2B2BFF]/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#39FF14]/5 rounded-full blur-3xl pointer-events-none" />
 
-                  {/* STEP 1: Upload & OCR */}
-                  {currentStep === 0 && (
-                    <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <FileText className="w-5 h-5 text-[#39FF14]" />
-                          <span className="text-xs font-mono font-bold text-white">OCR Optical Scanner Active</span>
-                        </div>
-                        <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
-                          Extracted 5 Entities
-                        </span>
+                {/* STEP 1: Upload & OCR */}
+                {currentStep === 0 && (
+                  <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2">
+                        <FileText className="w-5 h-5 text-[#39FF14]" />
+                        <span className="text-xs font-mono font-bold text-white">OCR Optical Scanner Active</span>
                       </div>
-
-                      <div className="relative rounded-xl bg-[#0A1128] border border-white/15 p-4 overflow-hidden">
-                        {!reducedMotion && (
-                          <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent shadow-[0_0_15px_#39FF14] animate-ocr-scan pointer-events-none" />
-                        )}
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                          <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
-                            <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">
-                              Target Enterprise
-                            </span>
-                            <span className="font-heading font-black text-white text-sm text-[#39FF14] block truncate">
-                              Tata Consultancy Services Ltd.
-                            </span>
-                            <span className="text-[10px] font-mono text-slate-400">Corporate CIN: L22210MH1995PLC084781</span>
-                          </div>
-
-                          <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
-                            <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">
-                              Candidate Recipient
-                            </span>
-                            <span className="font-heading font-bold text-white text-sm block truncate">
-                              Alex Morgan
-                            </span>
-                            <span className="text-[10px] font-mono text-slate-400">Software Professional (Identity Checked)</span>
-                          </div>
-
-                          <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
-                            <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">
-                              Designation
-                            </span>
-                            <span className="font-heading font-bold text-white text-sm block truncate">
-                              Senior Lead Cloud Architect
-                            </span>
-                            <span className="text-[10px] font-mono text-slate-400">Department: Enterprise Infrastructure</span>
-                          </div>
-
-                          <div className="p-3 rounded-lg bg-[#39FF14]/10 border border-[#39FF14]/30 space-y-1">
-                            <span className="text-[10px] font-mono font-bold text-[#39FF14] block uppercase">
-                              Verified CTC Band
-                            </span>
-                            <span className="font-mono font-black text-white text-sm block">
-                              ₹ 38,50,000 LPA
-                            </span>
-                            <span className="text-[10px] font-mono text-slate-300">Normalized Annual Package</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
-                      </p>
+                      <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
+                        Extracted 5 Entities
+                      </span>
                     </div>
-                  )}
 
-                  {/* STEP 2: SHA-256 Hashing */}
-                  {currentStep === 1 && (
-                    <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <Fingerprint className="w-5 h-5 text-[#39FF14]" />
-                          <span className="text-xs font-mono font-bold text-white">SHA-256 Engine Running</span>
-                        </div>
-                        <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
-                          256-Bit Immutable Output
-                        </span>
-                      </div>
+                    <div className="relative rounded-xl bg-[#0A1128] border border-white/15 p-4 overflow-hidden">
+                      {!reducedMotion && (
+                        <div className="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent shadow-[0_0_15px_#39FF14] animate-ocr-scan pointer-events-none" />
+                      )}
 
-                      <div className="rounded-xl bg-[#0A1128] border border-white/15 p-5 space-y-3">
-                        <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block">
-                          Document Cryptographic Digest:
-                        </span>
-
-                        <div className="p-3.5 rounded-xl bg-black/60 border border-[#39FF14]/30 font-mono text-xs sm:text-sm text-[#39FF14] break-all tracking-wider shadow-inner">
-                          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2">
-                          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#39FF14]/20 border border-[#39FF14]/50 rounded-full text-xs font-mono font-bold text-[#39FF14]">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Fingerprint Matched: Integrity 100% Genuine</span>
-                          </div>
-                          <span className="text-[11px] font-mono text-slate-400">Zero Byte Alterations</span>
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* STEP 3: MCA Registry Validation */}
-                  {currentStep === 2 && (
-                    <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <Building2 className="w-5 h-5 text-[#39FF14]" />
-                          <span className="text-xs font-mono font-bold text-white">Ministry of Corporate Affairs (MCA) Live Check</span>
-                        </div>
-                        <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
-                          Active Incorporated Company
-                        </span>
-                      </div>
-
-                      <div className="rounded-xl bg-[#0A1128] border border-white/15 p-5 space-y-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div>
-                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">Registered Corporate Entity</span>
-                            <h5 className="text-base font-heading font-black text-white">Tata Consultancy Services Limited</h5>
-                            <p className="text-xs font-mono text-[#39FF14]">CIN: L22210MH1995PLC084781</p>
-                          </div>
-                          <div className="px-3.5 py-1.5 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/60 text-[#39FF14] font-mono font-bold text-xs flex items-center gap-1.5">
-                            <CheckCircle2 className="w-4 h-4 text-[#39FF14]" />
-                            <span>VERIFIED ENTERPRISE</span>
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10 text-xs font-mono">
-                          <div>
-                            <span className="text-slate-400 block text-[10px]">INCORPORATION:</span>
-                            <span className="text-white font-bold">1995 (Active 29 Yrs)</span>
-                          </div>
-                          <div>
-                            <span className="text-slate-400 block text-[10px]">ROC LOCATION:</span>
-                            <span className="text-white font-bold">RoC Mumbai</span>
-                          </div>
-                          <div>
-                            <span className="text-slate-400 block text-[10px]">CATEGORY:</span>
-                            <span className="text-white font-bold">Public Listed</span>
-                          </div>
-                          <div>
-                            <span className="text-slate-400 block text-[10px]">TRUST SCORE:</span>
-                            <span className="text-[#39FF14] font-bold">98 / 100</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* STEP 4: Email Domain DNS */}
-                  {currentStep === 3 && (
-                    <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <Mail className="w-5 h-5 text-[#39FF14]" />
-                          <span className="text-xs font-mono font-bold text-white">Signatory Email & Domain DNS Analysis</span>
-                        </div>
-                        <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
-                          Domain Authenticated
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="p-4 rounded-xl bg-red-950/30 border border-red-500/40 space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono font-bold text-red-400 uppercase">Scam Impersonator Heuristic</span>
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">FLAGGED ✗</span>
-                          </div>
-                          <p className="text-xs font-mono text-white break-all">careers-tcs-recruitment@gmail.com</p>
-                          <p className="text-[11px] text-red-300 leading-tight">
-                            Generic freemail address (@gmail/@yahoo) attempting brand spoofing. Automated high-risk warning triggered.
-                          </p>
-                        </div>
-
-                        <div className="p-4 rounded-xl bg-[#39FF14]/10 border border-[#39FF14]/40 space-y-2">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase">Authentic Corporate Domain</span>
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40">VERIFIED ✓</span>
-                          </div>
-                          <p className="text-xs font-mono text-white break-all">talent.acquisition@tcs.com</p>
-                          <p className="text-[11px] text-slate-300 leading-tight">
-                            Official corporate MX records validated. Enterprise DKIM & SPF cryptographic signatures match authorized issuing entity.
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* STEP 5: Salary Confidentiality */}
-                  {currentStep === 4 && (
-                    <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <Lock className="w-5 h-5 text-[#39FF14]" />
-                          <span className="text-xs font-mono font-bold text-white">Candidate Salary Sovereignty & Privacy</span>
-                        </div>
-                        <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
-                          Candidate-Controlled Cryptography
-                        </span>
-                      </div>
-
-                      <div className="rounded-xl bg-[#0A1128] border border-white/15 p-5 space-y-4">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                          <div className="space-y-1">
-                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
-                              Verified CTC Compensation Disclosure
-                            </span>
-                            <div className="flex items-center gap-2 font-mono text-xl sm:text-2xl font-black">
-                              <span className={salaryRevealed ? 'text-[#39FF14]' : 'text-slate-400'}>
-                                {salaryRevealed ? '₹ 38,50,000 LPA' : '₹ ••,••,••• LPA (Confidential)'}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-3">
-                            <span className="text-xs font-mono text-slate-300">
-                              {salaryRevealed ? 'Consent: GRANTED' : 'Consent: MASKED'}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => setSalaryRevealed(!salaryRevealed)}
-                              aria-label="Toggle candidate salary disclosure consent"
-                              className="relative w-14 h-7 rounded-full bg-slate-800 p-1 transition-colors cursor-pointer border border-white/20"
-                            >
-                              <div
-                                className={`w-5 h-5 rounded-full bg-[#39FF14] shadow-xs transition-transform ${
-                                  salaryRevealed ? 'translate-x-7' : 'translate-x-0'
-                                }`}
-                              />
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
-                          {salaryRevealed ? (
-                            <span className="text-[#39FF14] flex items-center gap-1.5">
-                              <Eye className="w-4 h-4" />
-                              Candidate permission active: Lateral recruiters can verify exact CTC figure.
-                            </span>
-                          ) : (
-                            <span className="text-slate-400 flex items-center gap-1.5">
-                              <EyeOff className="w-4 h-4" />
-                              Zero-Knowledge protection: Recruiters verify authenticity without seeing unredacted numbers.
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* STEP 6: Risk Report & Verdict */}
-                  {currentStep === 5 && (
-                    <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-                        <div className="flex items-center gap-2">
-                          <ShieldCheck className="w-5 h-5 text-[#39FF14]" />
-                          <span className="text-xs font-mono font-bold text-white">Final Forensic Risk Verdict</span>
-                        </div>
-                        <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
-                          Confidence Index 96%
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-xl bg-[#0A1128] border border-white/15 p-5">
-                        <div className="sm:col-span-5 flex flex-col items-center justify-center text-center p-3 border-b sm:border-b-0 sm:border-r border-white/10">
-                          <div className="relative w-28 h-28 rounded-full border-4 border-[#39FF14] flex items-center justify-center shadow-[0_0_30px_rgba(57,255,20,0.4)]">
-                            <span className="text-3xl font-heading font-black text-white">96%</span>
-                          </div>
-                          <span className="text-xs font-mono font-bold text-[#39FF14] uppercase mt-2">
-                            High Confidence
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                          <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">
+                            Target Enterprise
                           </span>
+                          <span className="font-heading font-black text-white text-sm text-[#39FF14] block truncate">
+                            Tata Consultancy Services Ltd.
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-400">Corporate CIN: L22210MH1995PLC084781</span>
                         </div>
 
-                        <div className="sm:col-span-7 space-y-3">
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/50 text-[#39FF14] text-xs font-heading font-black">
-                            <CheckCircle2 className="w-4 h-4" />
-                            <span>VERIFIED GENUINE APPOINTMENT OFFER</span>
-                          </div>
+                        <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                          <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">
+                            Candidate Recipient
+                          </span>
+                          <span className="font-heading font-bold text-white text-sm block truncate">
+                            Alex Morgan
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-400">Software Professional (Identity Checked)</span>
+                        </div>
 
-                          <div className="space-y-1.5 text-xs font-mono text-slate-300">
-                            <p className="flex items-center gap-1.5">
-                              <span className="text-[#39FF14]">✓</span> Zero fee / caution deposit demands detected
-                            </p>
-                            <p className="flex items-center gap-1.5">
-                              <span className="text-[#39FF14]">✓</span> Corporate MCA registry active & validated
-                            </p>
-                            <p className="flex items-center gap-1.5">
-                              <span className="text-[#39FF14]">✓</span> SHA-256 fingerprint clean (No collisions)
-                            </p>
-                            <p className="flex items-center gap-1.5">
-                              <span className="text-[#39FF14]">✓</span> Cleared from National Blacklist Registry
-                            </p>
-                          </div>
+                        <div className="p-3 rounded-lg bg-white/5 border border-white/10 space-y-1">
+                          <span className="text-[10px] font-mono font-bold text-slate-400 block uppercase">
+                            Designation
+                          </span>
+                          <span className="font-heading font-bold text-white text-sm block truncate">
+                            Senior Lead Cloud Architect
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-400">Department: Enterprise Infrastructure</span>
+                        </div>
 
-                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono">
-                            <div className="flex items-center gap-2 text-[#39FF14]">
-                              <QrCode className="w-4 h-4 shrink-0 text-[#39FF14]" />
-                              <span className="font-bold">Digital QR Seal</span>
-                            </div>
-                            <span className="hidden sm:inline text-white/30">•</span>
-                            <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
-                              <Bell className="w-3.5 h-3.5 text-[#39FF14]" />
-                              <span>Real-time alert dispatched to Candidate & HR</span>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            <Link
-                              to="/verify-offer"
-                              onClick={handleModalClose}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] font-heading font-black text-xs rounded-full shadow-[0_0_15px_rgba(57,255,20,0.5)] transition-all hover:scale-105 active:scale-95"
-                            >
-                              <span>Launch Verification Now</span>
-                              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
-                            </Link>
-
-                            <Link
-                              to="/blacklist-directory"
-                              onClick={handleModalClose}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white font-mono text-xs rounded-full transition-all"
-                            >
-                              <span>Blacklist Directory</span>
-                              <ExternalLink className="w-3 h-3 text-slate-400" />
-                            </Link>
-                          </div>
+                        <div className="p-3 rounded-lg bg-[#39FF14]/10 border border-[#39FF14]/30 space-y-1">
+                          <span className="text-[10px] font-mono font-bold text-[#39FF14] block uppercase">
+                            Verified CTC Band
+                          </span>
+                          <span className="font-mono font-black text-white text-sm block">
+                            ₹ 38,50,000 LPA
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-300">Normalized Annual Package</span>
                         </div>
                       </div>
-
-                      <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
-                        <strong>Forensic Action:</strong> {currentStepData.forensicAction}
-                      </p>
                     </div>
-                  )}
 
-                  {/* Subtitle / Closed Caption Box when enabled */}
-                  {showCaptions && (
-                    <div className="mt-4 p-3.5 rounded-xl bg-black/75 border border-[#39FF14]/30 backdrop-blur-md text-xs font-medium text-white shadow-lg animate-in fade-in flex items-start gap-2.5">
-                      <div className="w-5 h-5 rounded-md bg-[#39FF14]/20 border border-[#39FF14]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#39FF14]">
-                        <Subtitles className="w-3.5 h-3.5" />
+                    <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
+                      <strong>Forensic Action:</strong> {currentStepData.forensicAction}
+                    </p>
+                  </div>
+                )}
+
+                {/* STEP 2: SHA-256 Hashing */}
+                {currentStep === 1 && (
+                  <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2">
+                        <Fingerprint className="w-5 h-5 text-[#39FF14]" />
+                        <span className="text-xs font-mono font-bold text-white">SHA-256 Engine Running</span>
                       </div>
-                      <div className="space-y-0.5">
-                        <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase tracking-wider block">
-                          SPOKEN NARRATION (STEP {currentStep + 1}):
-                        </span>
-                        <p className="leading-relaxed text-slate-100 italic">
-                          "{currentStepData.narration}"
+                      <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
+                        256-Bit Immutable Output
+                      </span>
+                    </div>
+
+                    <div className="rounded-xl bg-[#0A1128] border border-white/15 p-5 space-y-3">
+                      <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider block">
+                        Document Cryptographic Digest:
+                      </span>
+
+                      <div className="p-3.5 rounded-xl bg-black/60 border border-[#39FF14]/30 font-mono text-xs sm:text-sm text-[#39FF14] break-all tracking-wider shadow-inner">
+                        e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#39FF14]/20 border border-[#39FF14]/50 rounded-full text-xs font-mono font-bold text-[#39FF14]">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>Fingerprint Matched: Integrity 100% Genuine</span>
+                        </div>
+                        <span className="text-[11px] font-mono text-slate-400">Zero Byte Alterations</span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
+                      <strong>Forensic Action:</strong> {currentStepData.forensicAction}
+                    </p>
+                  </div>
+                )}
+
+                {/* STEP 3: MCA Registry Validation */}
+                {currentStep === 2 && (
+                  <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2">
+                        <Building2 className="w-5 h-5 text-[#39FF14]" />
+                        <span className="text-xs font-mono font-bold text-white">Ministry of Corporate Affairs (MCA) Live Check</span>
+                      </div>
+                      <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
+                        Active Incorporated Company
+                      </span>
+                    </div>
+
+                    <div className="rounded-xl bg-[#0A1128] border border-white/15 p-5 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">Registered Corporate Entity</span>
+                          <h5 className="text-base font-heading font-black text-white">Tata Consultancy Services Limited</h5>
+                          <p className="text-xs font-mono text-[#39FF14]">CIN: L22210MH1995PLC084781</p>
+                        </div>
+                        <div className="px-3.5 py-1.5 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/60 text-[#39FF14] font-mono font-bold text-xs flex items-center gap-1.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#39FF14]" />
+                          <span>VERIFIED ENTERPRISE</span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/10 text-xs font-mono">
+                        <div>
+                          <span className="text-slate-400 block text-[10px]">INCORPORATION:</span>
+                          <span className="text-white font-bold">1995 (Active 29 Yrs)</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-400 block text-[10px]">ROC LOCATION:</span>
+                          <span className="text-white font-bold">RoC Mumbai</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-400 block text-[10px]">CATEGORY:</span>
+                          <span className="text-white font-bold">Public Listed</span>
+                        </div>
+                        <div>
+                          <span className="text-slate-400 block text-[10px]">TRUST SCORE:</span>
+                          <span className="text-[#39FF14] font-bold">98 / 100</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
+                      <strong>Forensic Action:</strong> {currentStepData.forensicAction}
+                    </p>
+                  </div>
+                )}
+
+                {/* STEP 4: Email Domain DNS */}
+                {currentStep === 3 && (
+                  <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2">
+                        <Mail className="w-5 h-5 text-[#39FF14]" />
+                        <span className="text-xs font-mono font-bold text-white">Signatory Email & Domain DNS Analysis</span>
+                      </div>
+                      <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
+                        Domain Authenticated
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="p-4 rounded-xl bg-red-950/30 border border-red-500/40 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-mono font-bold text-red-400 uppercase">Scam Impersonator Heuristic</span>
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">FLAGGED ✗</span>
+                        </div>
+                        <p className="text-xs font-mono text-white break-all">careers-tcs-recruitment@gmail.com</p>
+                        <p className="text-[11px] text-red-300 leading-tight">
+                          Generic freemail address (@gmail/@yahoo) attempting brand spoofing. Automated high-risk warning triggered.
+                        </p>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-[#39FF14]/10 border border-[#39FF14]/40 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase">Authentic Corporate Domain</span>
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/40">VERIFIED ✓</span>
+                        </div>
+                        <p className="text-xs font-mono text-white break-all">talent.acquisition@tcs.com</p>
+                        <p className="text-[11px] text-slate-300 leading-tight">
+                          Official corporate MX records validated. Enterprise DKIM & SPF cryptographic signatures match authorized issuing entity.
                         </p>
                       </div>
                     </div>
-                  )}
 
-                  {/* Simulator Footer Status */}
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#39FF14]" />
-                      <span>Speech Engine: {voiceEnabled ? (isSpeaking ? `${activeVoiceLabel} (Active)` : activeVoiceLabel) : 'Muted'}</span>
-                    </span>
-                    <span className="text-[#39FF14]">{Math.round(((currentStep + 1) / TOTAL_STEPS) * 100)}% Complete</span>
+                    <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
+                      <strong>Forensic Action:</strong> {currentStepData.forensicAction}
+                    </p>
                   </div>
+                )}
+
+                {/* STEP 5: Salary Confidentiality */}
+                {currentStep === 4 && (
+                  <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2">
+                        <Lock className="w-5 h-5 text-[#39FF14]" />
+                        <span className="text-xs font-mono font-bold text-white">Candidate Salary Sovereignty & Privacy</span>
+                      </div>
+                      <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
+                        Candidate-Controlled Cryptography
+                      </span>
+                    </div>
+
+                    <div className="rounded-xl bg-[#0A1128] border border-white/15 p-5 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">
+                            Verified CTC Compensation Disclosure
+                          </span>
+                          <div className="flex items-center gap-2 font-mono text-xl sm:text-2xl font-black">
+                            <span className={salaryRevealed ? 'text-[#39FF14]' : 'text-slate-400'}>
+                              {salaryRevealed ? '₹ 38,50,000 LPA' : '₹ ••,••,••• LPA (Confidential)'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs font-mono text-slate-300">
+                            {salaryRevealed ? 'Consent: GRANTED' : 'Consent: MASKED'}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setSalaryRevealed(!salaryRevealed)}
+                            aria-label="Toggle candidate salary disclosure consent"
+                            className="relative w-14 h-7 rounded-full bg-slate-800 p-1 transition-colors cursor-pointer border border-white/20"
+                          >
+                            <div
+                              className={`w-5 h-5 rounded-full bg-[#39FF14] shadow-xs transition-transform ${salaryRevealed ? 'translate-x-7' : 'translate-x-0'
+                                }`}
+                            />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+                        {salaryRevealed ? (
+                          <span className="text-[#39FF14] flex items-center gap-1.5">
+                            <Eye className="w-4 h-4" />
+                            Candidate permission active: Lateral recruiters can verify exact CTC figure.
+                          </span>
+                        ) : (
+                          <span className="text-slate-400 flex items-center gap-1.5">
+                            <EyeOff className="w-4 h-4" />
+                            Zero-Knowledge protection: Recruiters verify authenticity without seeing unredacted numbers.
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
+                      <strong>Forensic Action:</strong> {currentStepData.forensicAction}
+                    </p>
+                  </div>
+                )}
+
+                {/* STEP 6: Risk Report & Verdict */}
+                {currentStep === 5 && (
+                  <div className="space-y-4 animate-in fade-in zoom-in-95 duration-300 relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                      <div className="flex items-center gap-2">
+                        <ShieldCheck className="w-5 h-5 text-[#39FF14]" />
+                        <span className="text-xs font-mono font-bold text-white">Final Forensic Risk Verdict</span>
+                      </div>
+                      <span className="text-xs font-mono text-[#39FF14] bg-[#39FF14]/15 px-2.5 py-0.5 rounded-full border border-[#39FF14]/30">
+                        Confidence Index 96%
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center rounded-xl bg-[#0A1128] border border-white/15 p-5">
+                      <div className="sm:col-span-5 flex flex-col items-center justify-center text-center p-3 border-b sm:border-b-0 sm:border-r border-white/10">
+                        <div className="relative w-28 h-28 rounded-full border-4 border-[#39FF14] flex items-center justify-center shadow-[0_0_30px_rgba(57,255,20,0.4)]">
+                          <span className="text-3xl font-heading font-black text-white">96%</span>
+                        </div>
+                        <span className="text-xs font-mono font-bold text-[#39FF14] uppercase mt-2">
+                          High Confidence
+                        </span>
+                      </div>
+
+                      <div className="sm:col-span-7 space-y-3">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#39FF14]/20 border border-[#39FF14]/50 text-[#39FF14] text-xs font-heading font-black">
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>VERIFIED GENUINE APPOINTMENT OFFER</span>
+                        </div>
+
+                        <div className="space-y-1.5 text-xs font-mono text-slate-300">
+                          <p className="flex items-center gap-1.5">
+                            <span className="text-[#39FF14]">✓</span> Zero fee / caution deposit demands detected
+                          </p>
+                          <p className="flex items-center gap-1.5">
+                            <span className="text-[#39FF14]">✓</span> Corporate MCA registry active & validated
+                          </p>
+                          <p className="flex items-center gap-1.5">
+                            <span className="text-[#39FF14]">✓</span> SHA-256 fingerprint clean (No collisions)
+                          </p>
+                          <p className="flex items-center gap-1.5">
+                            <span className="text-[#39FF14]">✓</span> Cleared from National Blacklist Registry
+                          </p>
+                        </div>
+
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono">
+                          <div className="flex items-center gap-2 text-[#39FF14]">
+                            <QrCode className="w-4 h-4 shrink-0 text-[#39FF14]" />
+                            <span className="font-bold">Digital QR Seal</span>
+                          </div>
+                          <span className="hidden sm:inline text-white/30">•</span>
+                          <div className="flex items-center gap-1.5 text-slate-300 text-[11px]">
+                            <Bell className="w-3.5 h-3.5 text-[#39FF14]" />
+                            <span>Real-time alert dispatched to Candidate & HR</span>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <Link
+                            to="/verify-offer"
+                            onClick={handleModalClose}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#39FF14] hover:bg-[#32E612] text-[#0A1128] font-heading font-black text-xs rounded-full shadow-[0_0_15px_rgba(57,255,20,0.5)] transition-all hover:scale-105 active:scale-95"
+                          >
+                            <span>Launch Verification Now</span>
+                            <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                          </Link>
+
+                          <Link
+                            to="/blacklist-directory"
+                            onClick={handleModalClose}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white font-mono text-xs rounded-full transition-all"
+                          >
+                            <span>Blacklist Directory</span>
+                            <ExternalLink className="w-3 h-3 text-slate-400" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-300 font-normal leading-relaxed pt-1">
+                      <strong>Forensic Action:</strong> {currentStepData.forensicAction}
+                    </p>
+                  </div>
+                )}
+
+                {/* Subtitle / Closed Caption Box when enabled */}
+                {showCaptions && (
+                  <div className="mt-4 p-3.5 rounded-xl bg-black/75 border border-[#39FF14]/30 backdrop-blur-md text-xs font-medium text-white shadow-lg animate-in fade-in flex items-start gap-2.5">
+                    <div className="w-5 h-5 rounded-md bg-[#39FF14]/20 border border-[#39FF14]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#39FF14]">
+                      <Subtitles className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <span className="text-[10px] font-mono font-bold text-[#39FF14] uppercase tracking-wider block">
+                        SPOKEN NARRATION (STEP {currentStep + 1}):
+                      </span>
+                      <p className="leading-relaxed text-slate-100 italic">
+                        "{currentStepData.narration}"
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Simulator Footer Status */}
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span className="flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#39FF14]" />
+                    <span>Speech Engine: {voiceEnabled ? (isSpeaking ? `${activeVoiceLabel} (Active)` : activeVoiceLabel) : 'Muted'}</span>
+                  </span>
+                  <span className="text-[#39FF14]">{Math.round(((currentStep + 1) / TOTAL_STEPS) * 100)}% Complete</span>
                 </div>
               </div>
+            </div>
           </div>
 
           {/* Bottom Persistent Status Bar with Subtly Pulsing Status Indicators */}

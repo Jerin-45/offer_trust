@@ -119,11 +119,10 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => handleTabSwitch('candidate')}
-              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'candidate'
-                  ? 'bg-[#2B2BFF] text-white dark:bg-[#39FF14] dark:text-[#0A1128] font-black shadow-md dark:shadow-glow-lime'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-[#0A1128] dark:hover:text-white hover:bg-white dark:hover:bg-white/5'
-              }`}
+              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'candidate'
+                ? 'bg-[#2B2BFF] text-white dark:bg-[#39FF14] dark:text-[#0A1128] font-black shadow-md dark:shadow-glow-lime'
+                : 'text-slate-500 dark:text-slate-400 hover:text-[#0A1128] dark:hover:text-white hover:bg-white dark:hover:bg-white/5'
+                }`}
             >
               <User className="w-3.5 h-3.5" />
               <span>Candidate</span>
@@ -132,11 +131,10 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => handleTabSwitch('hr')}
-              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'hr'
-                  ? 'bg-[#2B2BFF] text-white dark:bg-[#39FF14] dark:text-[#0A1128] font-black shadow-md dark:shadow-glow-lime'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-[#0A1128] dark:hover:text-white hover:bg-white dark:hover:bg-white/5'
-              }`}
+              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'hr'
+                ? 'bg-[#2B2BFF] text-white dark:bg-[#39FF14] dark:text-[#0A1128] font-black shadow-md dark:shadow-glow-lime'
+                : 'text-slate-500 dark:text-slate-400 hover:text-[#0A1128] dark:hover:text-white hover:bg-white dark:hover:bg-white/5'
+                }`}
             >
               <Building2 className="w-3.5 h-3.5" />
               <span>HR / Company</span>
@@ -145,11 +143,10 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => handleTabSwitch('admin')}
-              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'admin'
-                  ? 'bg-[#0A1128] text-white dark:bg-white dark:text-[#0A1128] font-black shadow-md'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-[#0A1128] dark:hover:text-white hover:bg-white dark:hover:bg-white/5'
-              }`}
+              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'admin'
+                ? 'bg-[#0A1128] text-white dark:bg-white dark:text-[#0A1128] font-black shadow-md'
+                : 'text-slate-500 dark:text-slate-400 hover:text-[#0A1128] dark:hover:text-white hover:bg-white dark:hover:bg-white/5'
+                }`}
             >
               <Shield className="w-3.5 h-3.5" />
               <span>Admin Portal</span>
@@ -170,7 +167,7 @@ export function LoginPage() {
                     Level 4 Clearance
                   </span>
                 </div>
-                
+
                 <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                   Admin governance access requires the dedicated security account:
                 </p>
