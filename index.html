@@ -42,8 +42,31 @@
     Skip to main content
   </a>
   <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+  <script type="module">
+    // Intelligent Dual-Mode Loader: Handles both Vite local development and static GitHub Pages hosting
+    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isDev) {
+      import('/src/main.jsx');
+    } else {
+      const basePath = window.location.pathname.startsWith('/offer_trust') ? '/offer_trust/' : './';
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `${basePath}assets/index-BFn7-B37.css`;
+      document.head.appendChild(link);
+      
+      const linkOcr = document.createElement('link');
+      linkOcr.rel = 'modulepreload';
+      linkOcr.href = `${basePath}assets/vendor-ocr-DLcktzgq.js`;
+      document.head.appendChild(linkOcr);
+
+      const linkPdf = document.createElement('link');
+      linkPdf.rel = 'modulepreload';
+      linkPdf.href = `${basePath}assets/vendor-pdf-tdjQ4LoL.js`;
+      document.head.appendChild(linkPdf);
+
+      import(`${basePath}assets/index-CIUjEalq.js`);
+    }
+  </script>
 </body>
 
 </html>
-
